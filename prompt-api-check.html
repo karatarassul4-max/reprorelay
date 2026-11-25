@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chrome Prompt API check</title>
+<button id="run">Run real local inference</button>
+<pre id="out">Ready</pre>
+<script>
+const out = document.querySelector('#out');
+const log = (x) => out.textContent += `\n${x}`;
+const opts = { expectedInputs: [{type:'text', languages:['en']}], expectedOutputs: [{type:'text', languages:['en']}] };
+log(`typeof LanguageModel: ${typeof LanguageModel}`);
+document.querySelector('#run').onclick = async () => {
+  const t0 = performance.now();
+  try {
+    const a = await LanguageModel.availability(opts); log(`availability: ${a}`);
+    const session = await LanguageModel.create({ ...opts, monitor(m) { m.addEventListener('downloadprogress', e => log(`download: ${(e.loaded*100).toFixed(1)}%`)); } });
+    log('create: success');
+    const t1 = performance.now();
+    const answer = await session.prompt('Reply with exactly: LOCAL_INFERENCE_OK');
+    log(`response: ${answer}`);
+    log(`elapsed_ms: ${(performance.now()-t0).toFixed(0)}`);
+    session.destroy();
+  } catch (e) { log(`error: ${e.name}: ${e.message}`); }
+};
+</script>
