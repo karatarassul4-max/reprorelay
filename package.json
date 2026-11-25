@@ -1,0 +1,31 @@
+{
+  "name": "reprorelay-feasibility",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "firebase": "13.4.0",
+    "jszip": "3.10.1",
+    "papaparse-541": "npm:papaparse@5.4.1",
+    "papaparse-553": "npm:papaparse@5.5.3",
+    "papaparse-554": "npm:papaparse@5.5.4",
+    "papaparse-555": "npm:papaparse@5.5.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/papaparse": "5.3.16",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "4.0.18"
+  }
+}
