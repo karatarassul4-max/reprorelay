@@ -1,0 +1,9 @@
+{
+  "scenario": "papaparse-escape-formulae-false synthetic demonstration",
+  "originalRegressionConfirmed": true,
+  "local": {"mode":"ONLY_ON_DEVICE","inferenceSource":"on_device","latencyMs":6911,"features":[{"id":"formula-prefix","confidence":1}],"real":true},
+  "cloud": {"mode":"ONLY_IN_CLOUD","inferenceSource":"in_cloud","latencyMs":1757,"strategyId":"strategy-1","real":true},
+  "candidateBytes": 12,
+  "verification": {"originalBuggy":"FAIL","syntheticBuggy":"FAIL","syntheticPatched":"PASS","originalPatched":"PASS","fingerprintMatch":true,"patchResolved":true,"executions":4},
+  "capsuleCleanRoom": {"installed":true,"testPassed":true,"auditVulnerabilities":0}
+}

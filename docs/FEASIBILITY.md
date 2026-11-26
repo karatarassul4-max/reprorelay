@@ -86,3 +86,74 @@ Benchmark содержит 12 сценариев: triggers, normal/negative, syn
 
 Нерешённое ограничение остаётся прежним: до завершения загрузки Gemini Nano нельзя честно заявить реальный local/hybrid end-to-end или offline acceptance. Моки не засчитывались.
 
+## Firebase AI integration milestone — 2026-11-27
+
+### Implemented
+
+- `src/ai/firebase.ts` is the single initialization path for both workspace and diagnostics. It caches Firebase App, App Check, and AI instances. Debug mode is guarded by `import.meta.env.DEV`; no debug token is embedded.
+- `localAnalyzer.ts` sends bounded synthetic CSV input through Firebase AI Logic `ONLY_ON_DEVICE`. It uses the SDK-supported `onDeviceParams.promptOptions.responseConstraint`, limits input to 16 KiB, treats CSV content as inert untrusted data, validates the returned categorical schema, and rejects every source except the documented `on_device` value.
+- `cloudPlanner.ts` sends only a validated, canonical, explicitly approved categorical abstraction through `ONLY_IN_CLOUD`. Structured output is constrained to a bounded mutation DSL; arbitrary JavaScript and unrestricted fixture text are rejected.
+- The local search engine applies approved operations, deduplicates candidates, enforces a fixed attempt budget, and uses the existing real PapaParse buggy/patched oracle. AI cannot mark a candidate verified.
+- Input or adapter changes synchronously invalidate approval, verification, provenance, export state, and obsolete async results. Cancellation uses `AbortController` plus request generation IDs.
+- Capsule export now builds a public allowlist result instead of serializing internal observations. A second pass scans every ZIP member for privacy canaries, email-like identifiers, and Windows user paths.
+
+### Verification
+
+- Automated tests: 17 passed, including stale approval, snapshot cloning, malformed model output, prompt-injection categories, unsupported DSL operations, bounded/deduplicated search, cancellation, and capsule canary rejection. Mocked schema tests are not counted as AI inference evidence.
+- Production build: passed with Vite 8.3.8; `index.html` and `diagnostics.html` generated.
+- Previously measured Firebase cloud evidence remains valid: `ONLY_IN_CLOUD`, `inferenceSource = in_cloud`, 5368 ms.
+
+### Blocked acceptance
+
+The installed Chrome remained running and was not restarted. Browser automation is not permitted to navigate to `chrome://on-device-internals`. The stable diagnostics page was prepared, but Chrome could not reach the Vite process started inside the sandbox. Starting the server in the host context required an approval that was not executed because the approval service usage limit was reached. Therefore model availability, current download progress, new `ONLY_ON_DEVICE` latency/source, and offline inference remain **BLOCKED / unmeasured**, not failed. No direct Prompt API response or cloud fallback was substituted.
+
+Official implementation basis: Firebase hybrid web structured output uses `responseConstraint` for on-device and `responseMimeType` plus `responseSchema` for cloud. Firebase SDK 13.4.0 reports local inference as `on_device` and cloud inference as `in_cloud`.
+
+## Phase 3.2 real acceptance — 2026-11-27
+
+### Manually observed basic acceptance
+
+These values were observed and supplied by the user; they are not automated test results:
+
+| Check | Result | Source | Latency |
+|---|---|---|---:|
+| Chrome component | `nano_v3_gpu_component` version `2025.8.8.1141` | Chrome UI | — |
+| `LanguageModel.availability()` | `available` | Chrome Prompt API status | — |
+| Initial Firebase `ONLY_ON_DEVICE` | `diagnostic ok` | `on_device` | 27060 ms |
+| Warm Firebase `ONLY_ON_DEVICE` | `diagnostic ok` | `on_device` | 552 ms |
+| Wi-Fi disconnected Firebase `ONLY_ON_DEVICE` | `diagnostic ok` | `on_device` | 571 ms |
+| Previously verified `ONLY_IN_CLOUD` | cloud response | `in_cloud` | 5368 ms |
+
+Basic local inference and the manual offline diagnostic are therefore verified. A full application reload while offline was not tested.
+
+### Real product workflow
+
+The formula regression demonstration was run end-to-end in the installed Chrome through Firebase AI Logic. The original buggy behavior was confirmed before AI execution. The first local structured response was schema-valid but semantically invalid: it selected almost every feature for a one-line formula value (55219 ms, `on_device`). This result was not approved or sent to cloud. The prompt was grounded with locally observed candidate categories and a deterministic consistency gate was added.
+
+The retry returned only `formula-prefix` with confidence `1` and no unnecessary constraints (`on_device`, 6911 ms). The exact categorical payload was displayed and explicitly approved. Cloud planning returned a valid bounded strategy (`in_cloud`, 1757 ms). Local generation produced a 12-byte candidate. Real verification returned:
+
+- A original / buggy: FAIL, expected fingerprint;
+- B synthetic / buggy: FAIL, matching fingerprint;
+- C synthetic / patched: PASS;
+- D original / patched: PASS.
+
+The workflow was marked verified only by the deterministic oracle. This validates one real hybrid path, not the full benchmark.
+
+### Clean-room capsule
+
+The exported ZIP contained five public-safe files. It was extracted to a new temporary directory, exact aliased dependencies were installed (`3` packages audited, `0` vulnerabilities), and `npm test` independently printed `Behavior reproduced and resolved by patched version.` The clean-room path was outside the repository and contained no original private fixture.
+
+### Held-out pilot
+
+Twelve development-independent synthetic scenarios cover formula prefixes, Unicode, tabs, custom quote boundaries, repeated quote characters, multiline nested JSON, embedded delimiters, numeric distractors, and three negative controls. With a four-candidate maximum search budget:
+
+| Approach | Verified positives | False positives | Inconclusive negatives | Attempts | Verification executions | Mean fixture bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Naive redaction | 8/9 | 0 | 3 | 9 | 36 | 65 |
+| Adapter-specific deterministic | 8/9 | 0 | 3 | 9 | 36 | 46 |
+| Generic deterministic search | 8/9 | 0 | 3 | 10 | 38 | 40 |
+| Cloud-only | not run | — | — | — | — | — |
+| Full hybrid | not run | — | — | — | — | — |
+
+Measured wall-clock values in this small in-process pilot were 12 ms, 2 ms, and 4 ms respectively; they are too small and environment-sensitive for product-performance claims. AI batch measurements require real quota-consuming calls and remain pending.
+

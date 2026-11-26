@@ -1,0 +1,14 @@
+{
+  "dataset": "held-out-pilot-v1",
+  "scenarioCount": 12,
+  "positiveCount": 9,
+  "negativeControls": 3,
+  "budgetPerScenario": 4,
+  "summaries": [
+    {"approach":"naive-redaction","verified":8,"falsePositives":0,"inconclusive":3,"attempts":9,"verificationExecutions":36,"elapsedMs":12,"meanFixtureBytes":65},
+    {"approach":"adapter-specific","verified":8,"falsePositives":0,"inconclusive":3,"attempts":9,"verificationExecutions":36,"elapsedMs":2,"meanFixtureBytes":46},
+    {"approach":"generic-search","verified":8,"falsePositives":0,"inconclusive":3,"attempts":10,"verificationExecutions":38,"elapsedMs":4,"meanFixtureBytes":40}
+  ],
+  "cloudOnly": {"status":"not-run"},
+  "fullHybrid": {"status":"not-run"}
+}

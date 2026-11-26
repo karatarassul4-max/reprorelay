@@ -1,0 +1,1 @@
+export type InferenceProvenance={kind:'local'|'cloud';mode:'ONLY_ON_DEVICE'|'ONLY_IN_CLOUD';source:'on_device'|'in_cloud'|'unavailable'|'not_returned';latencyMs:number;model:string;sdkVersion:'13.4.0';timestamp:string;real:boolean};

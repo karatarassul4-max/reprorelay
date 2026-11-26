@@ -1,0 +1,11 @@
+import type { CloudAbstraction } from '../core/privacy';
+export const FEATURE_IDS=['formula-prefix','embedded-plus','semicolon','quoted-field','multiline','escaped-quote','nested-json','empty-field','unicode','tab','carriage-return'] as const;
+export type FeatureId=typeof FEATURE_IDS[number];
+export type LocalAnalysis={schemaVersion:1;features:Array<{id:FeatureId;confidence:number}>;constraints:Array<'preserve-prefix'|'preserve-character-class'|'preserve-delimiters'|'preserve-quotes'|'preserve-multiline'|'preserve-field-count'>};
+export const OP_IDS=['replace-text','preserve-prefix','preserve-character-classes','preserve-delimiters','preserve-quotes','preserve-multiline','remove-row','remove-field'] as const;
+export type MutationOperation={op:typeof OP_IDS[number];target:'all-values'|'rows'|'fields';parameter?:'synthetic'|'same-length'|'first'|'last'};
+export type StrategyPlan={schemaVersion:1;strategies:Array<{id:string;operations:MutationOperation[]}>};
+const record=(v:unknown):v is Record<string,unknown>=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));
+export function parseLocalAnalysis(v:unknown):LocalAnalysis{if(!record(v)||v.schemaVersion!==1||!Array.isArray(v.features)||!Array.isArray(v.constraints))throw new Error('Invalid local analysis schema.');if(v.features.length>12||v.constraints.length>6)throw new Error('Local analysis exceeds bounds.');for(const f of v.features){if(!record(f)||!FEATURE_IDS.includes(f.id as FeatureId)||typeof f.confidence!=='number'||f.confidence<0||f.confidence>1)throw new Error('Invalid local feature.')}return v as LocalAnalysis}
+export function parseStrategyPlan(v:unknown):StrategyPlan{if(!record(v)||v.schemaVersion!==1||!Array.isArray(v.strategies)||v.strategies.length>6)throw new Error('Invalid strategy plan.');const ids=new Set<string>();for(const s of v.strategies){if(!record(s)||typeof s.id!=='string'||!/^[a-z0-9-]{1,32}$/.test(s.id)||ids.has(s.id)||!Array.isArray(s.operations)||s.operations.length>8)throw new Error('Invalid strategy.');ids.add(s.id);for(const o of s.operations){if(!record(o)||!OP_IDS.includes(o.op as MutationOperation['op'])||!['all-values','rows','fields'].includes(String(o.target)))throw new Error('Unsupported mutation operation.')}}return v as StrategyPlan}
+export type ApprovedCloudRequest={requestId:string;canonicalPayload:string;payload:CloudAbstraction};
