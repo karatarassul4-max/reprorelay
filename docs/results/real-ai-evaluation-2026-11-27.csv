@@ -1,0 +1,25 @@
+scenarioId,approach,status,candidateAttempts,verificationExecutions,timeToVerifiedMs,fixtureBytes,localLatencyMs,cloudLatencyMs,totalWorkflowLatencyMs,localRequests,cloudRequests,cloudPayloadBytes,invalidModelResponses,inferenceSources,reason
+h-formula-equals-distractor,cloud-only,verified,1,4,1651,50,0,1651,1651,0,1,260,0,in_cloud,verified
+h-formula-equals-distractor,full-hybrid,verified,1,4,3352,26,29065,3352,32417,1,1,298,0,on_device|in_cloud,verified
+h-formula-at-unicode,cloud-only,verified,1,4,2863,22,0,2863,2863,0,1,260,0,in_cloud,verified
+h-formula-at-unicode,full-hybrid,verified,1,4,1894,30,5932,1894,7826,1,1,291,0,on_device|in_cloud,verified
+h-formula-tab,cloud-only,verified,1,4,1104,24,0,1104,1104,0,1,260,0,in_cloud,verified
+h-formula-tab,full-hybrid,verified,1,4,1417,24,6046,1416,7463,1,1,287,0,on_device|in_cloud,verified
+h-formula-negative-leading-space,cloud-only,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control
+h-formula-negative-leading-space,full-hybrid,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control
+h-quote-multiple,cloud-only,verified,1,4,1366,20,0,1365,1366,0,1,249,0,in_cloud,verified
+h-quote-multiple,full-hybrid,invalid-model-output,0,0,,0,6384,0,1647,1,1,286,1,on_device,unterminated JSON string
+h-quote-unicode,cloud-only,verified,1,4,1625,25,0,1625,1625,0,1,249,0,in_cloud,verified
+h-quote-unicode,full-hybrid,invalid-model-output,0,0,,0,5992,0,1847,1,1,286,1,on_device,invalid JSON property name
+h-quote-boundary,cloud-only,verified,1,4,1411,11,0,1411,1411,0,1,249,0,in_cloud,verified
+h-quote-boundary,full-hybrid,invalid-model-output,0,0,,0,0,0,0,2,0,0,2,,no accepted local response; failed-attempt latency not captured in this run
+h-quote-negative,cloud-only,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control
+h-quote-negative,full-hybrid,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control
+h-delimiter-distractors,cloud-only,inconclusive,0,0,,0,0,0,0,0,0,0,0,,corrected negative control
+h-delimiter-distractors,full-hybrid,inconclusive,0,0,,0,0,0,0,0,0,0,0,,corrected negative control
+h-delimiter-unicode,cloud-only,verified,1,4,1511,184,0,1509,1511,0,1,260,0,in_cloud,verified
+h-delimiter-unicode,full-hybrid,verified,1,4,1490,184,6133,1490,7623,1,1,293,0,on_device|in_cloud,verified
+h-delimiter-numeric,cloud-only,verified,1,4,1809,170,0,1808,1809,0,1,260,0,in_cloud,verified
+h-delimiter-numeric,full-hybrid,verified,1,4,1400,170,6208,1400,7608,1,1,293,0,on_device|in_cloud,verified
+h-delimiter-negative-simple,cloud-only,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control
+h-delimiter-negative-simple,full-hybrid,inconclusive,0,0,,0,0,0,0,0,0,0,0,,negative control

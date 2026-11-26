@@ -1,0 +1,15 @@
+{
+  "dataset": "held-out-pilot-v1",
+  "frozenBeforeAiEvaluation": true,
+  "originalSha256": "BC0CEA0E922ECED1DCA2A51959F2973ECC8E7713EB6ECB49A9B4E8BE753A9684",
+  "scenarioCount": 12,
+  "correction": {
+    "scenarioId": "h-delimiter-distractors",
+    "inputChanged": false,
+    "oldExpectedFailure": true,
+    "newExpectedFailure": false,
+    "reason": "Independent execution produced the same failure in PapaParse 5.5.4 and patched 5.5.5: delimiter=';', rows=3, widths=[3,4,3]. The embedded semicolon creates a genuine fourth field, so patch resolution is impossible and the original positive label was invalid.",
+    "madeBeforeAiEvaluation": true
+  },
+  "effectiveDatasetVersion": "held-out-pilot-v1.1"
+}

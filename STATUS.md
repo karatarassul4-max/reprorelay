@@ -2,16 +2,30 @@
 
 Обновлено: 2026-11-27.
 
+## Phase 3.3 — Real Evaluation and Reliability
+
+Состояние: **реальная пятисторонняя evaluation выполнена; Hybrid не показал преимущества на текущем held-out наборе**.
+
+- Датасет заморожен до запуска AI. Исходный SHA-256: `BC0CEA0E922ECED1DCA2A51959F2973ECC8E7713EB6ECB49A9B4E8BE753A9684`.
+- Независимая buggy/patched проверка выявила ошибку разметки `h-delimiter-distractors`: обе версии дают одинаковый failure. CSV не изменён; label исправлен positive→negative, effective SHA-256: `4A7BC32837DA64A0DAFDFA511ACA25A7CB5A182A95F237CFB611909911507ABA`.
+- Валидных positives: 8; controls: 4. Naive, adapter-specific, generic и Cloud-only: `8/8`; Full Hybrid: `5/8`. False positives: `0` у всех подходов.
+- Local reliability: 7/8 analyses приняты с первой попытки; 1/8 не принят за 2 попытки; 2 invalid local responses; corrected-by-retry: 0.
+- Cloud-only: 8 запросов, 8 valid responses, `in_cloud`, 8/8 verified. Full Hybrid: 7 cloud requests; два ответа были обрезанным invalid JSON, один сценарий не дошёл до cloud из-за local consistency gate.
+- Cold local initialization: 29065 ms; принятые warm generations: 5932–6384 ms в batch. Cloud generation: 1104–2863 ms для успешных Cloud-only вызовов.
+- Добавлен `/evaluation.html`: реальные per-scenario данные, provenance, latency, attempts/executions, JSON/CSV export, approval и cancellation.
+- Offline: ручной `ONLY_ON_DEVICE` pass 571 ms сохранён; детерминированный oracle не требует сети; offline reload не реализован; cloud теперь выдаёт явную ошибку при отсутствии сети.
+- Billing/deploy/publish не выполнялись. Firebase/App Check/Spark configuration сохранены.
+
 ## Phase 3.2 — Real Hybrid Workflow Validation
 
-Состояние: **базовый local/offline acceptance и один полный hybrid scenario подтверждены; широкая AI evaluation ещё не выполнена**.
+Состояние: **завершено; базовый local/offline acceptance и один полный hybrid scenario подтверждены. Широкая evaluation выполнена в Phase 3.3 выше**.
 
 - Ручное acceptance-свидетельство пользователя: Chrome component `nano_v3_gpu_component` version `2025.8.8.1141`; `LanguageModel.availability() = available`.
 - Firebase SDK `ONLY_ON_DEVICE`: cold 27060 ms, warm 552 ms, offline warm 571 ms; во всех случаях `source=on_device`, response `diagnostic ok`. Это ручные наблюдения, не автоматические тесты.
 - Реальный product workflow, formula regression: local structured analysis `on_device`, 6911 ms; cloud planner `in_cloud`, 1757 ms; synthetic candidate 12 bytes; A/B/C/D = FAIL/FAIL/PASS/PASS; fingerprint match и patch resolution = true.
 - Первый product structured response (55219 ms) был schema-valid, но семантически неверно перечислил почти все features. Prompt усилен, добавлен deterministic consistency gate; повторный результат содержал только `formula-prefix` с confidence 1.
 - Reproduction Capsule экспортирована и независимо проверена в чистой temp-директории: exact dependencies установлены, `npm test` завершился сообщением `Behavior reproduced and resolved by patched version.`
-- Добавлен held-out pilot из 12 новых сценариев. Локальные подходы: naive 8/9 positives, adapter-specific 8/9, generic 8/9; false positives 0; три negative controls inconclusive. Cloud-only и full-hybrid batch evaluation пока `not-run`.
+- Добавлен held-out pilot из 12 новых сценариев. После независимо подтверждённой коррекции ошибочного label: naive 8/8 positives, adapter-specific 8/8, generic 8/8; false positives 0; четыре controls.
 - Автотесты: 19/19 PASS. Production build: PASS.
 
 Полный hybrid workflow пока подтверждён только для одного synthetic formula scenario; это не считается завершённой сравнительной AI evaluation.

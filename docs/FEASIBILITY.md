@@ -149,11 +149,19 @@ Twelve development-independent synthetic scenarios cover formula prefixes, Unico
 
 | Approach | Verified positives | False positives | Inconclusive negatives | Attempts | Verification executions | Mean fixture bytes |
 |---|---:|---:|---:|---:|---:|---:|
-| Naive redaction | 8/9 | 0 | 3 | 9 | 36 | 65 |
-| Adapter-specific deterministic | 8/9 | 0 | 3 | 9 | 36 | 46 |
-| Generic deterministic search | 8/9 | 0 | 3 | 10 | 38 | 40 |
-| Cloud-only | not run | — | — | — | — | — |
-| Full hybrid | not run | — | — | — | — | — |
+| Naive redaction | 8/8 | 0 | 4 controls | 9 | 36 | 65 |
+| Adapter-specific deterministic | 8/8 | 0 | 4 controls | 9 | 36 | 46 |
+| Generic deterministic search | 8/8 | 0 | 4 controls | 10 | 38 | 40 |
+| Cloud-only | 8/8 | 0 | 4 controls | 8 | 32 | 63 |
+| Full hybrid | 5/8 | 0 | 4 controls | 5 | 20 | 72 |
 
-Measured wall-clock values in this small in-process pilot were 12 ms, 2 ms, and 4 ms respectively; they are too small and environment-sensitive for product-performance claims. AI batch measurements require real quota-consuming calls and remain pending.
+Measured wall-clock values in the deterministic in-process pilot were 12 ms, 2 ms, and 4 ms respectively; they are too small and environment-sensitive for product-performance claims.
+
+## Phase 3.3 real evaluation — 2026-11-27
+
+The held-out source was frozen before AI execution (SHA-256 `BC0CEA0E922ECED1DCA2A51959F2973ECC8E7713EB6ECB49A9B4E8BE753A9684`). The formerly unresolved `h-delimiter-distractors` was independently run against both real package versions. Both produced the same fingerprint, so the patched package does not resolve that fixture. This establishes an incorrect expected label, not a difficult reproduction. The CSV remained untouched; the label-only correction produced effective SHA-256 `4A7BC32837DA64A0DAFDFA511ACA25A7CB5A182A95F237CFB611909911507ABA` and yields 8 valid positives plus 4 controls.
+
+Cloud-only verified all 8 positives using 8 real `in_cloud` requests. Full Hybrid verified 5/8. Seven of eight local analyses were accepted first try; one quote-boundary case produced two consistency-gate rejections. Two further quote cases reached cloud but returned truncated invalid JSON. Thus Hybrid showed no measured advantage and was less reliable and slower than Cloud-only and the deterministic baselines. The gate was preserved, retries remain bounded at two, and no deterministic method was weakened.
+
+Local cold initialization measured 29065 ms; accepted warm generations measured 5932–6384 ms in this batch. Successful Cloud-only generation measured 1104–2863 ms. The earlier manual offline acceptance remains valid (`on_device`, 571 ms after Wi-Fi disconnect). Deterministic verification is network-independent. Offline reload is not implemented and is documented rather than presented as passed. The raw sanitized per-scenario rows and dataset freeze record are stored under `docs/results/`.
 
