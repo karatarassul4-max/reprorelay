@@ -2,6 +2,19 @@
 
 Обновлено: 2026-11-27.
 
+## Phase 6 — Production Release
+
+Состояние: **локальный pre-release аудит пройден; публичные действия и production acceptance ожидают явных разрешений**.
+
+- Чистый `npm ci` выполнен в изолированном checkout; 21/21 тестов и production build прошли.
+- Все четыре HTML entry point собраны; Evaluation и Diagnostics получили полную навигацию.
+- Firebase Hosting default site подтверждён: `reprorelay-buildhybridai-2026`; deploy не выполнялся.
+- GitHub CLI авторизован как `karatarassul4-max`; репозиторий `reprorelay` не существует и не создавался.
+- Проверка текущего дерева, истории, benchmark artifacts и bundle не выявила приватных credentials или token values.
+- Production App Check public site key подготовлен; enforcement не менялся. Статус старого Console debug token требует отдельной production-console проверки.
+- Project LICENSE отсутствует; Apache-2.0 рекомендован, но не добавлен без разрешения. Third-party notices подготовлены.
+- Browser/Computer Use после предыдущей отмены не возобновлялся. Screenshots и hosted acceptance не заявляются выполненными.
+
 ## Phase 4 — Competition-Grade Product Design
 
 Состояние: **реализован новый product shell и визуальный язык; измеренная Phase 3.4 логика сохранена без переоценки результатов**.

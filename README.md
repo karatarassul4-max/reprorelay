@@ -25,3 +25,20 @@ Key views:
 On the frozen Phase 3.4 dataset, Generic Deterministic and Cloud-only achieved 8/8 positives; pure Hybrid achieved 4/8; Hybrid plus separately labeled deterministic fallback achieved 8/8. False positives were zero. ReproRelay does not claim Hybrid superiority where measurements do not support it.
 
 No deployment or billing is required. The Firebase project remains on Spark.
+
+## Build and production preview
+
+```powershell
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+The four production entry points are `/`, `/evaluation.html`, `/diagnostics.html`, and `/how.html`. Production builds require the public reCAPTCHA Enterprise site key described in `.env.example`; no private server credential belongs in this client application.
+
+See [architecture](docs/ARCHITECTURE.md), [evaluation methodology](docs/EVALUATION.md), [judge quick start](docs/JUDGE_QUICKSTART.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [release readiness](docs/RELEASE.md).
+
+## Known limitations
+
+Pure Hybrid inference achieved 4/8 on the post-optimization evaluation, below deterministic and Cloud-only at 8/8. Offline full-page reload is not implemented, and local inference requires a supported Chrome device. Deterministic fallback is displayed separately and is never counted as pure Hybrid success.
