@@ -37,3 +37,28 @@ Raw sanitized AI rows are in `docs/results/real-ai-evaluation-2026-11-27.csv`; t
 - The verification oracle and automated tests run without network dependencies after packages are installed.
 - Offline application reload is not implemented (no service worker/cache shell); this remains an explicit limitation.
 - Cloud planning now stops early with an understandable connectivity error when `navigator.onLine` is false.
+
+## Phase 3.4 post-optimization run (2026-11-27)
+
+This run reuses the frozen effective dataset without changing cases, expectations, oracle, or the four-candidate budget. It is explicitly a post-optimization measurement on a previously observed dataset, not a fresh held-out claim. Phase 3.3 artifacts remain unchanged.
+
+The two Phase 3.3 cloud failures were syntactically truncated near character 1,556–1,570 under `maxOutputTokens=500`. The old run did not retain `finishReason` or token metadata, so token exhaustion cannot be proven retrospectively. The optimized response contains only 1–4 arrays of 1–4 categorical operation IDs; generated strategy IDs, targets, parameters, explanations, and fixture text were removed. The configured limit is now 768 tokens and one retry is allowed only for invalid structured output.
+
+| Measurement | Phase 3.3 | Post-optimization |
+|---|---:|---:|
+| Cloud-only verified positives | 8/8 | 8/8 |
+| Pure Hybrid verified positives | 5/8 | 4/8 |
+| Hybrid + deterministic fallback | not implemented | 8/8 |
+| Accepted local analyses | 7/8 | 4/8 |
+| Invalid local responses | 2 | 9 |
+| Invalid cloud responses | 2 | 0 |
+| Cloud structured retries | 0 | 0 (not needed) |
+| False positives | 0 | 0 |
+
+All 12 executed post-optimization cloud calls reported `finishReason=STOP` and produced valid structured output on the first attempt: eight Cloud-only calls and four calls reached through accepted local analyses. Cloud-only generation latency was 736–1,408 ms (8,001 ms total). Pure Hybrid cloud generation was 909–1,021 ms; end-to-end successful Hybrid rows were 7,156–15,872 ms. Payload sizes remained 249–303 bytes. Every verified row required one candidate and four verification executions.
+
+Local Nano remained the limiting component. Four scenarios were accepted (three first try, one after retry); four exhausted the two-attempt limit. There were 9 rejected local responses across 13 requests. The formerly rejected quote-boundary scenario was accepted first try, but other cases regressed between runs, demonstrating nondeterministic reliability rather than a general improvement. The deterministic fallback verified all four unavailable-local positives, but those rows are labelled `deterministic-fallback-verified` and are not counted as pure Hybrid success.
+
+The fallback export in this measured run recorded local latency separately; its old `totalWorkflowLatencyMs` field omitted that pre-cloud local time. The implementation was corrected immediately after the run so future totals include it. For this run, the four fallback local latencies were 15,948, 16,358, 44,457, and 47,675 ms. Raw observed values are preserved unchanged in `docs/results/post-optimization-ai-evaluation-2026-11-27.csv`.
+
+No Hybrid advantage is demonstrated. Cloud-only and the three deterministic baselines remain 8/8, while pure Hybrid is 4/8 and slower. Further prompt optimization was stopped after three diagnostic local batches per the milestone timebox. No independent additional evaluation set was run, because tuning on the observed set did not restore baseline reliability.

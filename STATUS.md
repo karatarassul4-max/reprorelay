@@ -2,6 +2,19 @@
 
 Обновлено: 2026-11-27.
 
+## Phase 3.4 — Hybrid Reliability Optimization
+
+Состояние: **cloud structured output стабилизирован; local Nano остаётся менее надёжным, чем deterministic approaches; дальнейшая оптимизация остановлена по timebox**.
+
+- Phase 3.3 и commit `608c503` сохранены без изменения; новый run помечен как post-optimization на ранее наблюдавшемся dataset.
+- Cloud response сокращён до 1–4 массивов enum operation IDs без generated IDs, targets и explanations. `maxOutputTokens` увеличен 500→768; сохраняются `finishReason`, token metadata и latency; разрешён максимум один retry только после invalid response.
+- Фактический post-optimization cloud result: 12/12 executed calls завершились `STOP`, valid JSON с первой попытки; cloud invalid responses = 0, retries = 0. Cloud-only сохранил 8/8.
+- Local result: 4/8 accepted (3 first-attempt, 1 corrected by retry), 4/8 unavailable after two attempts; 9 invalid local responses из 13 requests. Quote-boundary, ранее unresolved, теперь принят с первой попытки. Общая надёжность хуже Phase 3.3 (7/8 accepted).
+- Pure Hybrid: 4/8. Hybrid + отдельно маркированный deterministic fallback: 8/8. Fallback не считается successful Hybrid inference.
+- UI/runtime различают `hybrid-verified`, `deterministic-fallback-verified`, `inconclusive` и `failed`; cloud approval и App Check сохранены.
+- Sanitized raw results: `docs/results/post-optimization-ai-evaluation-2026-11-27.csv`.
+- Независимый дополнительный evaluation set не запускался: timebox использован на три диагностических local batches, а основная модель осталась менее надёжной детерминированных baseline.
+
 ## Phase 3.3 — Real Evaluation and Reliability
 
 Состояние: **реальная пятисторонняя evaluation выполнена; Hybrid не показал преимущества на текущем held-out наборе**.

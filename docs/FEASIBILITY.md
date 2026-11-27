@@ -165,3 +165,11 @@ Cloud-only verified all 8 positives using 8 real `in_cloud` requests. Full Hybri
 
 Local cold initialization measured 29065 ms; accepted warm generations measured 5932–6384 ms in this batch. Successful Cloud-only generation measured 1104–2863 ms. The earlier manual offline acceptance remains valid (`on_device`, 571 ms after Wi-Fi disconnect). Deterministic verification is network-independent. Offline reload is not implemented and is documented rather than presented as passed. The raw sanitized per-scenario rows and dataset freeze record are stored under `docs/results/`.
 
+## Phase 3.4 reliability optimization — 2026-11-27
+
+Cloud structured output was reduced to a bounded categorical array representation. Firebase response metadata is now captured per attempt (`finishReason`, prompt/output token counts when returned, latency, and parse outcome), and only one retry is permitted after an invalid structured response. The optimized real run produced 12 valid first-attempt cloud responses, all with `finishReason=STOP`; no retry was needed. This removes the observed cloud JSON truncation failure mode in this run, although the old failures cannot be conclusively attributed to `MAX_TOKENS` because Phase 3.3 did not retain finish metadata.
+
+Local Nano reliability did not improve overall. A schema-inconsistent development example was detected during testing and corrected, but the final bounded run still accepted only 4/8 positive analyses, with 9 rejected responses across 13 calls. Pure Hybrid therefore verified 4/8. Deterministic fallback independently verified the remaining four and is reported as a separate execution path, producing an operational 8/8 without misrepresenting it as Hybrid inference.
+
+The application exposes distinct Hybrid, cloud, and deterministic states, preserves immutable cloud approval, never sends raw CSV to cloud, and retains the same Spark/App Check configuration. No billing, deploy, or publication occurred. The measured result does not support a Hybrid advantage over Cloud-only or deterministic reproduction; further optimization was stopped under the milestone timebox.
+
