@@ -2,6 +2,15 @@
 
 Обновлено: 2026-11-27.
 
+## Phase 4 — Competition-Grade Product Design
+
+Состояние: **реализован новый product shell и визуальный язык; измеренная Phase 3.4 логика сохранена без переоценки результатов**.
+
+- Добавлены фирменный знак, адаптивная тёмная дизайн-система, единая навигация Workspace / Evaluation / Diagnostics / How it works.
+- Workspace показывает privacy boundary, реальные состояния pipeline, inference provenance, A/B/C/D oracle и содержимое Reproduction Capsule.
+- Добавлены страницы объяснения архитектуры и judge quick start; evaluation остаётся честной: pure Hybrid 4/8, fallback маркируется отдельно.
+- Firebase, App Check, Spark plan, frozen datasets и benchmark artifacts не изменялись. Deploy/publish не выполнялись.
+
 ## Phase 3.4 — Hybrid Reliability Optimization
 
 Состояние: **cloud structured output стабилизирован; local Nano остаётся менее надёжным, чем deterministic approaches; дальнейшая оптимизация остановлена по timebox**.

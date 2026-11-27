@@ -1,0 +1,27 @@
+# ReproRelay
+
+**Share the failure. Not the data.**
+
+ReproRelay turns a sensitive CSV regression into a small, verified synthetic reproduction. Raw input is analyzed on-device; only an inspectable categorical abstraction may be approved for cloud planning. Every candidate is accepted only after the same deterministic buggy/patched oracle verifies it.
+
+## Judge quick start
+
+```powershell
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`, choose a guided PapaParse example, confirm the original regression, then run deterministic reproduction. Hybrid mode adds real Firebase AI Logic provenance and explicit cloud approval when Gemini Nano and connectivity are available.
+
+Key views:
+
+- Workspace — real synthetic input, candidate search, A/B/C/D verification, capsule export.
+- Evaluation — frozen 12-scenario evidence and sanitized exports.
+- Diagnostics — live Firebase AI provenance plus clearly labeled historical acceptance.
+- How it works — privacy boundary and pipeline.
+
+## Measured result
+
+On the frozen Phase 3.4 dataset, Generic Deterministic and Cloud-only achieved 8/8 positives; pure Hybrid achieved 4/8; Hybrid plus separately labeled deterministic fallback achieved 8/8. False positives were zero. ReproRelay does not claim Hybrid superiority where measurements do not support it.
+
+No deployment or billing is required. The Firebase project remains on Spark.
