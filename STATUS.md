@@ -2,6 +2,18 @@
 
 Обновлено: 2026-11-27.
 
+## Phase 4.1 — Frontend Redesign and Visual QA
+
+Состояние: **премиальный frontend redesign реализован и визуально проверен на реальном локальном приложении**.
+
+- Причина предыдущего визуального сбоя устранена: JSX class names, CSS selectors и shell теперь согласованы во всех четырёх entry points.
+- Workspace перестроен в responsive engineering dashboard с guided deterministic demo, side-by-side fixture panes, live pipeline, provenance, explicit cloud approval, A/B/C/D matrix и Capsule state.
+- Evaluation показывает фактическое сравнение 8/8, 8/8, 8/8, 8/8, Pure Hybrid 4/8 и Hybrid + fallback 8/8; неблагоприятный результат не скрыт.
+- Diagnostics различает browser API presence и model availability, показывает Firebase/App Check/connectivity state и отделяет live session от historical manual evidence.
+- How it works содержит непрерывную device/consent/cloud/device/export архитектурную цепочку и явную privacy boundary.
+- Visual QA выполнен в Chrome через Playwright при 1440×900, 1920×1080 и mobile 390×844. После первого прохода исправлены architecture whitespace, compact metric wrapping и production App Check rendering.
+- Скриншоты сохранены в `docs/screenshots/`. Deterministic demo честно помечен как `deterministic-fallback-verified`; AI activity не фабриковалась.
+
 ## Phase 6 — Production Release
 
 Состояние: **локальный pre-release аудит пройден; публичные действия и production acceptance ожидают явных разрешений**.
