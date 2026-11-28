@@ -10,12 +10,16 @@ ReproRelay turns a sensitive CSV regression into a small, verified synthetic rep
 
 ## Judge quick start
 
+The fastest path is the hosted application: <https://reprorelay-buildhybridai-2026.web.app>. No account is required. Use **Run deterministic demo** for the reliable 60-second path, then inspect **Differential verification** and export the **Reproduction Capsule**.
+
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
 Open `http://localhost:5173`, choose a guided PapaParse example, confirm the original regression, then run deterministic reproduction. Hybrid mode adds real Firebase AI Logic provenance and explicit cloud approval when Gemini Nano and connectivity are available.
+
+Local Hybrid development requires a registered App Check debug token. The release debug token was revoked; contributors must create and register their own token, keep it outside source control, and follow the official Firebase App Check debug-provider documentation. The production site uses reCAPTCHA Enterprise and does not use a debug token.
 
 Key views:
 
@@ -52,3 +56,7 @@ Licensed under [Apache License 2.0](LICENSE). Required third-party attribution i
 ## Known limitations
 
 Pure Hybrid inference achieved 4/8 on the post-optimization evaluation, below deterministic and Cloud-only at 8/8. Offline full-page reload is not implemented, and local inference requires a supported Chrome device. Deterministic fallback is displayed separately and is never counted as pure Hybrid success.
+
+The 2026 contest rules name **Gemini Nano 4** for Web/Chrome. Our observed Chrome component was `nano_v3_gpu_component` version `2025.8.8.1141`. Firebase AI Logic returned real `on_device` provenance, but current public Web documentation does not expose a model-generation selector or a version attestation API. We therefore do not claim verified Nano 4 usage without additional official confirmation.
+
+Submission materials are in [submission/DEVPOST.md](submission/DEVPOST.md), including the demo script, recording guide, judging guide, compliance checklist, and build-period disclosure.
