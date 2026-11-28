@@ -1,6 +1,6 @@
 # ReproRelay release
 
-Release state: **Firebase Hosting released and production acceptance completed; GitHub publication is the final step**.
+Release state: **released publicly on Firebase Hosting and GitHub; production acceptance completed**.
 
 ## Destinations
 
@@ -9,7 +9,7 @@ Release state: **Firebase Hosting released and production acceptance completed; 
 - Hosting URL: <https://reprorelay-buildhybridai-2026.web.app>
 - GitHub repository: <https://github.com/karatarassul4-max/reprorelay>
 - Deployed application commit: `02ce186`
-- Publication commit: recorded by the final GitHub branch head
+- Release content commit: `8a8cdd1`
 - License: Apache-2.0
 
 ## Verified locally
@@ -53,7 +53,7 @@ Genuine screenshots are stored in `docs/screenshots/production-*.png` and `docs/
 - [x] Previously registered App Check debug token independently confirmed revoked.
 - [x] Visual QA and genuine screenshots completed.
 - [x] Firebase Hosting deployed and production acceptance executed.
-- [ ] Public GitHub repository created, configured, and verified.
+- [x] Public GitHub repository created, configured, and verified.
 - [x] Final Hosting URL and deployed application commit recorded.
 
 Devpost submission is outside this release workflow.

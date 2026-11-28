@@ -4,9 +4,10 @@
 
 ## Phase 6 — Final Production Release
 
-Состояние: **Firebase Hosting опубликован; production acceptance выполнен; GitHub publication подготовлена**.
+Состояние: **Firebase Hosting и публичный GitHub release опубликованы; production acceptance выполнен**.
 
 - Live site: <https://reprorelay-buildhybridai-2026.web.app>; все четыре entry point возвращают HTTP 200, навигация и mobile layout проверены.
+- Public source: <https://github.com/karatarassul4-max/reprorelay>; существующая Git history сохранена.
 - Production App Check инициализирован с Enterprise provider; ранее раскрытый debug token удалён и повторный список debug tokens пуст. Enforcement не отключался.
 - Реальные production diagnostics: `ONLY_ON_DEVICE` → `source=on_device`, 19 729 ms, `diagnostic ok`; `ONLY_IN_CLOUD` → `source=in_cloud`, 1 303 ms, `diagnostic ok`.
 - Полный production Hybrid workflow не прошёл: две ограниченные local structured attempts отклонены consistency gate из-за неподдерживаемой категории `embedded-plus`; cloud payload не был одобрен и cloud planner не запускался.
