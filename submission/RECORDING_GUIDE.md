@@ -20,7 +20,7 @@
 | 1:28–1:48 | Provenance | Run cloud planner and show source/latency | “Firebase AI Logic · ONLY_IN_CLOUD” |
 | 1:48–2:18 | Differential verification | Show A/B/C/D and execution path | “AI proposes · deterministic oracle proves” |
 | 2:18–2:35 | Reproduction Capsule | Export ZIP; show listed files | “Portable, independently runnable evidence” |
-| 2:35–2:50 | Evaluation | Show five-approach table and limitations | “Pure Hybrid 4/8 · no inflated claims” |
+| 2:35–2:50 | Evaluation | Show the configuration comparison and limitations | “Gemma 4-enabled: Pure Hybrid 5/8 · no inflated claims” |
 
 ## Offline insert, if available
 
@@ -28,7 +28,7 @@ Before disconnecting, open Diagnostics and initialize the model. Record a succes
 
 ## Current production contingency
 
-Three controlled production attempts on November 28, 2026 were rejected by the consistency gate (`quoted-field`, `embedded-plus`, and `semicolon`). If recording now produces the same result, show one concise rejection as fail-closed behavior, then use clearly labeled historical evidence from the verified November 27 development run. Display an on-screen caption: **“Historical verified development run — 2026-11-27 — not live production.”**
+Three controlled formula attempts on November 28, 2026 were rejected by the consistency gate (`unicode`, `tab`, `unicode`). A delimiter-consistency attempt then completed live with `on_device` 7,313 ms, `in_cloud` 1,247 ms, FAIL/FAIL/PASS/PASS, and an exported capsule. Prefer recording the delimiter scenario; never edit a formula failure into that success. Capture Chrome model pages only after cropping personal tabs and local paths.
 
 ## Recording tools
 

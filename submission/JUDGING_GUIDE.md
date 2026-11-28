@@ -27,11 +27,11 @@
 
 ## Measured findings
 
-On eight valid positive scenarios: Naive Redaction 8/8, Adapter-specific Deterministic 8/8, Generic Deterministic 8/8, Cloud-only 8/8, Pure Hybrid 4/8, and Hybrid with separately labeled deterministic fallback 8/8. False positives were zero across all approaches. The project does not claim Hybrid superiority.
+On eight valid positive scenarios, deterministic and Cloud-only remained 8/8. Pure Hybrid was 4/8 historically and 5/8 in the Gemma 4-enabled Chrome repeat; separately labelled fallback was 8/8. False positives were zero. The project does not claim Hybrid superiority or statistical significance.
 
 ## Model requirement disclosure
 
-The official rules require Web/Chrome integration with Gemini Nano 4 via Firebase AI Logic. The tested Chrome component was `nano_v3_gpu_component` version `2025.8.8.1141`. Firebase AI Logic produced real `on_device` inference, but the public Web SDK and Prompt API documentation do not expose a model-generation selector or attestation value. Treat Nano 4 compliance as unconfirmed pending an official Google/Chrome mapping of the component identifier.
+The official rules require Web/Chrome integration with Gemini Nano 4 via Firebase AI Logic. Chrome 158 showed the Gemma 4 flag enabled, `gemma4_component` 2026.11.3.1140 ready, and `prompt_api_gemma4` available alongside Nano v3. Firebase AI Logic produced real `on_device` inference, but the public Web SDK and inspected runtime did not expose a model-generation attestation value. Treat Nano 4 compliance as unconfirmed pending an official Google/Chrome statement.
 
 ## API-key security
 

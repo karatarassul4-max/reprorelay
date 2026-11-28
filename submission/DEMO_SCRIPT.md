@@ -32,7 +32,7 @@ Target: **2 minutes 50 seconds** at approximately 135 words per minute.
 
 ## 2:35–2:50 — Honest evaluation
 
-“On our frozen evaluation, deterministic and Cloud-only approaches achieved eight of eight positives. Pure Hybrid achieved four of eight; Hybrid plus separately labeled deterministic fallback achieved eight of eight, with zero false positives. ReproRelay’s contribution is not a claim that AI always wins. It is a safety architecture that makes every model decision inspectable and every final result executable.”
+“On our frozen evaluation, deterministic and Cloud-only approaches achieved eight of eight positives. In the current Gemma 4-enabled Chrome run, pure Hybrid achieved five of eight; separately labeled fallback restored eight of eight, with zero false positives. That one-case change is not statistically significant. ReproRelay’s contribution is a safety architecture that makes every model decision inspectable and every final result executable.”
 
 ## Required alternate line if the live Hybrid run fails
 

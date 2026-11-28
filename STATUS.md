@@ -2,6 +2,20 @@
 
 Обновлено: 2026-11-28.
 
+## Phase 7.1 — Gemma 4 acceptance and benchmark
+
+Состояние: **production Hybrid подтверждён для delimiter adapter; model-generation attestation остаётся недоступным**.
+
+- Chrome 158.0.8127.37: Gemma 4 flag включён; `gemma4_component` 2026.11.3.1140 и `nano_v3_gpu_component` 2025.8.8.1141 готовы; `prompt_api_gemma4` доступен; Device Capable=true, VRAM 7846 MiB, crash count 0/3.
+- Firebase diagnostics: `on_device` 15 163 ms (первый текущий прогрев), затем 3 529 и 3 517 ms; `in_cloud` 1 158 ms; ответы `diagnostic ok`. Offline в этой сессии не проверялся.
+- Formula Hybrid: три отклонения consistency gate (`unicode`, `tab`, `unicode`), cloud не запускался.
+- Delimiter Hybrid: local `on_device` 7 313 ms; cloud `in_cloud` 1 247 ms; A/B/C/D = FAIL/FAIL/PASS/PASS; fingerprint и patch resolution=true; Capsule экспортирована.
+- Custom quote Hybrid: local response отклонён (`tab`); cloud не запускался.
+- Повтор frozen benchmark: pure Hybrid 5/8; Hybrid + отдельно маркированный fallback 8/8; Cloud-only 8/8; false positives 0; accepted local 5/11, rejected 6/11.
+- Результаты сохранены отдельно в `docs/results/gemma4-enabled-2026-11-28/`; исторические Phase 3.3/3.4 artifacts не изменены.
+- Изолированный `npm ci` прошёл; automated tests 21/21 PASS; production build PASS со всеми четырьмя HTML entry points.
+- Firebase подтвердил только `on_device`; фактическое использование именно Gemma 4 не аттестовано, поэтому Gemini Nano 4 eligibility не заявляется подтверждённой.
+
 ## Phase 6 — Final Production Release
 
 Состояние: **Firebase Hosting и публичный GitHub release опубликованы; production acceptance выполнен**.

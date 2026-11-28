@@ -57,3 +57,9 @@ Genuine screenshots are stored in `docs/screenshots/production-*.png` and `docs/
 - [x] Final Hosting URL and deployed application commit recorded.
 
 Devpost submission is outside this release workflow.
+
+## Phase 7.1 acceptance addendum — 2026-11-28
+
+No application code or Firebase configuration changed and no redeployment was performed. Production diagnostics returned `on_device` (15,163 / 3,529 / 3,517 ms) and `in_cloud` (1,158 ms). A genuine delimiter-consistency workflow completed as `HYBRID-VERIFIED` with local 7,313 ms, cloud 1,247 ms, FAIL/FAIL/PASS/PASS, and an exported capsule. Formula attempts failed closed three times; custom quote failed closed once.
+
+The repeated frozen benchmark measured pure Hybrid 5/8 and separately labelled fallback 8/8, with Cloud-only 8/8 and zero false positives. Chrome exposed Gemma 4 configuration and availability but not an attested Firebase model generation. Eligibility remains pending official clarification.

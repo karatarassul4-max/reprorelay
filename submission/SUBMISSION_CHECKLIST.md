@@ -5,7 +5,7 @@
 - [ ] Entrant confirms age, residence, sanctions, employment, and conflict-of-interest eligibility under the official rules.
 - [x] Web/Chrome application uses Firebase AI Logic at runtime.
 - [x] Firebase App Check is enforced in production.
-- [ ] Obtain official confirmation that `nano_v3_gpu_component` version `2025.8.8.1141` satisfies the rules' Gemini Nano 4 requirement, or run on an officially identified Nano 4 Web configuration. Do not claim compliance before this is resolved.
+- [ ] Obtain official confirmation that Gemma 4-enabled Chrome (`gemma4_component` 2026.11.3.1140, `prompt_api_gemma4` available) is selected by Firebase AI Logic and satisfies the rules' Gemini Nano 4 requirement. `on_device` alone is not generation attestation.
 - [x] Public GitHub repository includes Apache-2.0 and third-party notices.
 - [x] Hosted application is free to access without login.
 - [x] Build-period disclosure is included.
@@ -33,9 +33,9 @@
 
 ## Demonstration integrity
 
-- [x] Three controlled production attempts were performed on November 28, 2026.
-- [x] All three failed closed at local consistency validation: `quoted-field`, `embedded-plus`, `semicolon`.
+- [x] Three controlled formula attempts were performed on November 28, 2026 and failed closed: `unicode`, `tab`, `unicode`.
+- [x] A separate delimiter-consistency production workflow completed as genuine Hybrid with `on_device` and `in_cloud` provenance.
 - [x] No failed attempt was relabeled as Hybrid success.
 - [x] Historical successful Hybrid evidence is dated November 27, 2026 and identified as development evidence.
-- [x] Benchmark disclosure states Pure Hybrid 4/8, Cloud-only 8/8, deterministic approaches 8/8, and Hybrid plus separately labeled fallback 8/8.
+- [x] Benchmark disclosure preserves historical Pure Hybrid 4/8 and reports the Gemma 4-enabled repeat at 5/8, Cloud-only 8/8, deterministic approaches 8/8, and separately labeled fallback 8/8.
 - [x] No Devpost entry was submitted automatically.

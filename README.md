@@ -30,7 +30,7 @@ Key views:
 
 ## Measured result
 
-On the frozen Phase 3.4 dataset, Generic Deterministic and Cloud-only achieved 8/8 positives; pure Hybrid achieved 4/8; Hybrid plus separately labeled deterministic fallback achieved 8/8. False positives were zero. ReproRelay does not claim Hybrid superiority where measurements do not support it.
+On the frozen Phase 3.4 dataset, Generic Deterministic and Cloud-only achieved 8/8 positives; pure Hybrid achieved 4/8; Hybrid plus separately labeled deterministic fallback achieved 8/8. A 2026-11-28 repeat under Gemma 4-enabled Chrome measured pure Hybrid at 5/8, fallback at 8/8, Cloud-only at 8/8, and zero false positives. This one-case change on a previously observed small dataset is not statistically significant and does not establish Hybrid superiority.
 
 The public demonstration is hosted on Firebase Hosting. The Firebase project remains on the free Spark plan.
 
@@ -55,8 +55,8 @@ Licensed under [Apache License 2.0](LICENSE). Required third-party attribution i
 
 ## Known limitations
 
-Pure Hybrid inference achieved 4/8 on the post-optimization evaluation, below deterministic and Cloud-only at 8/8. Offline full-page reload is not implemented, and local inference requires a supported Chrome device. Deterministic fallback is displayed separately and is never counted as pure Hybrid success.
+Pure Hybrid inference achieved 5/8 in the Gemma 4-enabled repeat, below deterministic and Cloud-only at 8/8. Offline full-page reload is not implemented, and local inference requires a supported Chrome device. Deterministic fallback is displayed separately and is never counted as pure Hybrid success.
 
-The 2026 contest rules name **Gemini Nano 4** for Web/Chrome. Our observed Chrome component was `nano_v3_gpu_component` version `2025.8.8.1141`. Firebase AI Logic returned real `on_device` provenance, but current public Web documentation does not expose a model-generation selector or a version attestation API. We therefore do not claim verified Nano 4 usage without additional official confirmation.
+The 2026 contest rules name **Gemini Nano 4** for Web/Chrome. Chrome 158 showed the Gemma 4 flag enabled, `gemma4_component` 2026.11.3.1140 ready, and `prompt_api_gemma4` available alongside Nano v3. Firebase AI Logic returned real `on_device` provenance, but current public Web APIs did not expose which generation handled a request. We therefore describe the run as Gemma 4-enabled Chrome and do not claim verified Nano 4 execution without official attestation.
 
 Submission materials are in [submission/DEVPOST.md](submission/DEVPOST.md), including the demo script, recording guide, judging guide, compliance checklist, and build-period disclosure.

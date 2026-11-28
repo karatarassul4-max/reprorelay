@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-28",
+  "dataset": "held-out-pilot-v1.1-post-optimization",
+  "originalFreezeHash": "BC0CEA0E922ECED1DCA2A51959F2973ECC8E7713EB6ECB49A9B4E8BE753A9684",
+  "effectiveHash": "4A7BC32837DA64A0DAFDFA511ACA25A7CB5A182A95F237CFB611909911507ABA",
+  "historicalNanoV3": {"pureHybridVerified": 4, "hybridWithFallbackVerified": 8, "cloudOnlyVerified": 8, "falsePositives": 0, "localRequests": 13, "invalidLocalResponses": 9},
+  "gemma4EnabledChrome": {"pureHybridVerified": 5, "hybridWithFallbackVerified": 8, "cloudOnlyVerified": 8, "falsePositives": 0, "localRequests": 11, "invalidLocalResponses": 6, "localLatencyTotalMs": 84817, "hybridCloudLatencyTotalMs": 7513, "hybridWorkflowLatencyTotalMs": 92332, "cloudOnlyRequests": 8, "cloudOnlyLatencyTotalMs": 23029},
+  "modelIdentity": {"chromeFlagEnabled": true, "gemma4Component": "2026.11.3.1140", "promptApiGemma4Available": true, "firebaseInferenceSource": "on_device", "firebaseModelGenerationAttested": false},
+  "interpretation": "Measured improvement of one scenario on a previously observed eight-positive set; not statistically significant and not proof that Firebase selected Gemma 4."
+}

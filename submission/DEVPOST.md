@@ -36,7 +36,7 @@ ReproRelay includes three real PapaParse regression adapters using published bug
 
 ## What we learned
 
-Hybrid AI is useful as a privacy boundary and planning interface, but model output must not become the oracle. On the frozen post-optimization positives, Naive Redaction, Adapter-specific Deterministic, Generic Deterministic, and Cloud-only each reproduced 8/8. Pure Hybrid reproduced 4/8. Hybrid with a separately labeled deterministic fallback reproduced 8/8. Every approach produced zero false positives on the controls.
+Hybrid AI is useful as a privacy boundary and planning interface, but model output must not become the oracle. On the frozen post-optimization positives, deterministic and Cloud-only approaches reproduced 8/8. Historical Nano v3 produced 4/8 pure Hybrid; a repeat under Gemma 4-enabled Chrome produced 5/8. Separately labeled deterministic fallback reproduced 8/8 in both cases, with zero false positives. The one-case change is not statistically significant.
 
 These results do not show Hybrid outperforming the baselines. They show why a reliable product needs provenance, bounded schemas, explicit consent, and deterministic verification around probabilistic models.
 
@@ -45,7 +45,7 @@ These results do not show Hybrid outperforming the baselines. They show why a re
 - Local structured generation is less reliable than deterministic search on the current dataset.
 - Full offline page reload is not implemented, although an initialized local model and the deterministic oracle can operate without internet.
 - Gemini Nano requires supported desktop Chrome and suitable hardware.
-- The contest rules name Gemini Nano 4. The tested Chrome installation exposed `nano_v3_gpu_component` version `2025.8.8.1141`. Firebase AI Logic returned real `on_device` provenance, but public Web APIs did not expose a model-generation attestation; we do not claim confirmed Nano 4 usage.
+- The contest rules name Gemini Nano 4. Chrome exposed `gemma4_component` 2026.11.3.1140 and `prompt_api_gemma4` as available alongside Nano v3. Firebase AI Logic returned real `on_device` provenance, but public Web APIs did not expose a model-generation attestation; we do not claim confirmed Nano 4 execution.
 - The product intentionally supports only three PapaParse behaviors.
 
 ## Built with

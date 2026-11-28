@@ -62,3 +62,20 @@ Local Nano remained the limiting component. Four scenarios were accepted (three 
 The fallback export in this measured run recorded local latency separately; its old `totalWorkflowLatencyMs` field omitted that pre-cloud local time. The implementation was corrected immediately after the run so future totals include it. For this run, the four fallback local latencies were 15,948, 16,358, 44,457, and 47,675 ms. Raw observed values are preserved unchanged in `docs/results/post-optimization-ai-evaluation-2026-11-27.csv`.
 
 No Hybrid advantage is demonstrated. Cloud-only and the three deterministic baselines remain 8/8, while pure Hybrid is 4/8 and slower. Further prompt optimization was stopped after three diagnostic local batches per the milestone timebox. No independent additional evaluation set was run, because tuning on the observed set did not restore baseline reliability.
+
+## Phase 7.1 repeat under Gemma 4-enabled Chrome (2026-11-28)
+
+The exact frozen dataset and effective hash were reused with unchanged schemas, retry limits, candidate budget, and oracle. Historical results above remain untouched.
+
+| Metric | Historical Nano v3 | Gemma 4-enabled Chrome |
+|---|---:|---:|
+| Pure Hybrid verified positives | 4/8 | 5/8 |
+| Hybrid plus labelled fallback | 8/8 | 8/8 |
+| Cloud-only verified positives | 8/8 | 8/8 |
+| False positives | 0 | 0 |
+| Accepted local responses | 4/13 requests | 5/11 requests |
+| Invalid local responses | 9/13 | 6/11 |
+
+The current full-Hybrid rows used five cloud requests. Summed local latency was 84,817 ms, summed Hybrid cloud latency 7,513 ms, and summed end-to-end Hybrid latency 92,332 ms. Cloud-only used eight requests and 23,029 ms total cloud latency. Three failed local analyses used deterministic fallback and are not counted as pure Hybrid success.
+
+This is a measured one-scenario improvement on a small, previously observed dataset, not statistical significance or Hybrid superiority. Chrome showed Gemma 4 installed and available, but Firebase did not expose model-generation attestation; the comparison concerns configurations, not proven model identity. Raw sanitized evidence is in `docs/results/gemma4-enabled-2026-11-28/`.
