@@ -1,0 +1,23 @@
+ReproRelay Phase 7.2 independent Capsule verification
+Date: 2026-11-29
+Source: docs/results/gemma4-enabled-2026-11-28/papaparse-delimiter-consistency-capsule.zip
+Clean extraction: .capsule-verify-phase72
+
+Declared package.json dependencies:
+  buggy:  npm:papaparse@5.5.4
+  patched: npm:papaparse@5.5.5
+
+Commands:
+  C:\Program Files\nodejs\npm.cmd install --ignore-scripts
+  C:\Program Files\nodejs\npm.cmd test
+
+Actual output:
+  added 2 packages, and audited 3 packages in 3s
+  found 0 vulnerabilities
+
+  > test
+  > node reproduce.mjs
+
+  Behavior reproduced and resolved by patched version.
+
+Exit code: 0

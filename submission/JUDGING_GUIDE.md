@@ -22,7 +22,8 @@
 - Frozen evaluation methodology: `docs/EVALUATION.md`
 - Sanitized raw results: `docs/results/`
 - Production release acceptance: `docs/RELEASE.md`
-- Genuine screenshots: `docs/screenshots/`
+- Genuine release screenshots: `docs/screenshots/`
+- Final sanitized demonstration captures: `submission/media/`
 - Third-party attribution: `THIRD_PARTY_NOTICES.md`
 
 ## Measured findings
@@ -35,4 +36,4 @@ The official rules require Web/Chrome integration with Gemini Nano 4 via Firebas
 
 ## API-key security
 
-The Firebase Web configuration is public client configuration and identifies the Firebase project; it is not a Gemini Developer API secret. Authorization and abuse protection rely on App Check and Google-managed backend authorization. A direct Gemini/Google Cloud credential must never be embedded in the client. Actual production key restriction details must be reviewed in Google Cloud Console without exposing the key value: restrict the Web key by HTTP referrer, allow Firebase AI Logic API plus only required Firebase APIs, and ensure Generative Language API is not included on the public Firebase key.
+The Firebase Web configuration is public client configuration and identifies the Firebase project; it is not a Gemini Developer API secret. Authorization and abuse protection rely on App Check and Google-managed backend authorization. A direct Gemini/Google Cloud credential must never be embedded in the client. Read-only inspection on November 29 found 25 selected Firebase APIs including Firebase AI Logic and Firebase App Check, and no Generative Language API. The key's application restriction was `None`; adding Hosting HTTP-referrer restrictions remains a separate, not-yet-authorized persistent change.

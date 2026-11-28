@@ -1,39 +1,63 @@
-# Three-minute demo narration
+# Final demonstration script
 
-Target: **2 minutes 50 seconds** at approximately 135 words per minute.
+Target: **2 minutes 50 seconds**. The primary scenario is the successful PapaParse delimiter-consistency regression, buggy **5.5.4** and patched **5.5.5**.
 
-## 0:00–0:18 — The problem
+## Exact synthetic fixture
 
-“A regression report can contain the exact information a developer must not share: customer rows, internal identifiers, filenames, and stack traces. But simple redaction often removes the structure that triggers the bug. ReproRelay creates a verified synthetic reproduction while keeping the source input inside the browser.”
+This is the 141-byte fixture exported by the successful November 28 production Hybrid run:
 
-## 0:18–0:38 — Product and trigger
+```csv
+id;title;data
+1;synthetic;"{
+  ""a"": 1,
+  ""b"": 2,
+  ""c"": 3,
+  ""d"": 4
+}"
+2;other;"{
+  ""a"": 1,
+  ""b"": 2,
+  ""c"": 3,
+  ""d"": 4
+}"
+```
 
-“This is the hosted ReproRelay workspace. I am using a synthetic demonstration of a real PapaParse regression where `escapeFormulae: false` was ignored. First, ReproRelay executes the original fixture against the published buggy package. The trigger is confirmed locally before any AI step.”
+## Evidence to show
 
-## 0:38–1:04 — On-device privacy boundary
+- Confirm the original delimiter-consistency regression on PapaParse 5.5.4.
+- Show Firebase AI Logic local provenance as `on_device`.
+- Expand and read the exact categorical payload before approval.
+- Approve the immutable payload explicitly.
+- Show Firebase AI Logic cloud provenance as `in_cloud`.
+- Show A/B/C/D as `FAIL / FAIL / PASS / PASS`.
+- Show `Fingerprint match: true`, `Patch resolution: true`, and `HYBRID-VERIFIED`.
+- Export the Reproduction Capsule and show its independent terminal verification.
 
-“Now I select Hybrid AI and analyze on device through Firebase AI Logic in `ONLY_ON_DEVICE` mode. The raw CSV stays in Chrome. The result must report `on_device`, match a strict structured schema, and pass a deterministic consistency gate. If any of those checks fail, ReproRelay blocks cloud approval instead of pretending the response is valid.”
+## Historical versus new measurements
 
-## 1:04–1:28 — Explicit cloud approval
+The November 28 recorded production acceptance measured local `on_device` at **7,313 ms** and cloud `in_cloud` at **1,247 ms**. These are historical recorded metrics, not values from the new capture.
 
-“When local analysis succeeds, the application displays the exact outbound payload. It contains only allowlisted categories such as the public adapter, a row-count bucket, and a preservation constraint. It excludes raw rows, filenames, stack traces, and free-form model text. Nothing is sent until I approve this immutable snapshot.”
+The November 29 capture completed a new genuine production workflow on the same fixture: local `on_device` **29,597 ms**, cloud `in_cloud` **1,469 ms**, A/B/C/D `FAIL / FAIL / PASS / PASS`, fingerprint match and patch resolution `true`, and `HYBRID-VERIFIED`. The Capsule control was unlocked; the preserved production artifact was independently verified from a clean extraction.
 
-## 1:28–1:48 — Cloud planning
+## Exact approved categorical payload
 
-“After approval, Firebase AI Logic runs the cloud planner in `ONLY_IN_CLOUD` mode. The model can return only a compact list of permitted mutation operations. ReproRelay displays the real `in_cloud` provenance and latency. Candidate fixtures are still synthesized locally.”
+```json
+{
+  "schemaVersion": 1,
+  "adapterId": "papaparse-delimiter-consistency",
+  "format": "csv",
+  "encoding": "utf8",
+  "rowCountBucket": "4-20",
+  "hasQuotedFields": true,
+  "hasMultilineFields": true,
+  "normalizedFailure": "unexpected-output",
+  "constraints": ["preserve-delimiter-consistency"]
+}
+```
 
-## 1:48–2:18 — Deterministic proof
+## Integrity notes
 
-“AI never decides whether the reproduction is correct. The deterministic oracle executes four checks: A, original on buggy; B, synthetic on buggy; C, synthetic on patched; and D, original on patched. A and B must reproduce the same behavioral fingerprint, while C and D must pass. Only then is the result marked verified.”
-
-## 2:18–2:35 — Portable evidence
-
-“The verified result unlocks a Reproduction Capsule: a synthetic fixture, verification metadata, exact dependency versions, and an executable test. A maintainer can install it in a clean directory and reproduce the behavior independently without receiving the original data.”
-
-## 2:35–2:50 — Honest evaluation
-
-“On our frozen evaluation, deterministic and Cloud-only approaches achieved eight of eight positives. In the current Gemma 4-enabled Chrome run, pure Hybrid achieved five of eight; separately labeled fallback restored eight of eight, with zero false positives. That one-case change is not statistically significant. ReproRelay’s contribution is a safety architecture that makes every model decision inspectable and every final result executable.”
-
-## Required alternate line if the live Hybrid run fails
-
-Replace sections 0:38–1:48 with: “Today’s live local structured response was rejected by the consistency gate, so no cloud payload was approved. This is expected fail-closed behavior. The following dated evidence is from the verified development run on November 27, 2026: Firebase AI Logic reported `on_device`, the approved categorical payload was sent to the cloud planner, and the planner reported `in_cloud`. This historical evidence is not a live production result.”
+- Never describe deterministic fallback as pure Hybrid success.
+- The hosted Evaluation dashboard shows historical Phase 3.4 measurements (Pure Hybrid 4/8).
+- Show the separate November 28 comparison artifact for the Gemma 4-enabled Chrome repeat (Pure Hybrid 5/8).
+- Do not claim confirmed Gemma 4 execution, Nano 4 eligibility, statistical significance, or Hybrid superiority.

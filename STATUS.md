@@ -1,6 +1,18 @@
 # ReproRelay status
 
-Обновлено: 2026-11-28.
+Обновлено: 2026-11-29.
+
+## Phase 7.2 — Final Demonstration Package
+
+Состояние: **готово к ручной записи и отправке; Devpost и YouTube не отправлялись**.
+
+- Новый production capture для PapaParse delimiter consistency (5.5.4 → 5.5.5) завершился настоящим `HYBRID-VERIFIED`: local `on_device` 29,597 ms, cloud `in_cloud` 1,469 ms, A/B/C/D = FAIL/FAIL/PASS/PASS, fingerprint match и patch resolution = true.
+- Историческое acceptance 2026-11-28 сохранено отдельно: 7,313 ms / 1,247 ms. Метрики двух запусков не смешиваются.
+- Подготовлены семь sanitized content-only PNG, final narration, shot list, subtitles, YouTube description и recording checklist в `submission/`.
+- Production Capsule извлечена в чистый каталог; точные PapaParse 5.5.4/5.5.5 установлены; `npm test` завершился exit 0 с `Behavior reproduced and resolved by patched version.`
+- Read-only Google Cloud inspection: API allowlist содержит 25 Firebase API, включая Firebase AI Logic и App Check; Generative Language API отсутствует. Application restriction остаётся `None`; настройка не менялась.
+- Nano 4 eligibility остаётся нерешённой: правила требуют Gemini Nano 4, но `on_device` и наличие `gemma4_component` не являются per-request attestation.
+- Код приложения и production Hosting не изменялись; benchmark повторно не запускался.
 
 ## Phase 7.1 — Gemma 4 acceptance and benchmark
 

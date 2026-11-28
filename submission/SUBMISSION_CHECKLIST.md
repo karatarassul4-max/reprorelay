@@ -15,9 +15,9 @@
 - [x] Previously disclosed App Check debug token was revoked.
 - [x] Production uses reCAPTCHA Enterprise, not a debug token.
 - [x] Repository and production bundle were scanned for private credentials.
-- [ ] In Google Cloud Console, verify the production Web Firebase key has HTTP-referrer restrictions for the Hosting domains.
-- [ ] Verify its API allowlist contains Firebase AI Logic API and only required Firebase APIs.
-- [ ] Verify the public Firebase key does not allow Generative Language API.
+- [ ] Add HTTP-referrer restrictions for the Hosting domains only after separate approval. Read-only inspection on November 29 found application restriction `None`; no setting was changed.
+- [x] Read-only inspection found an API allowlist of 25 Firebase-related APIs including Firebase AI Logic API and Firebase App Check API.
+- [x] Read-only inspection found no Generative Language API in the selected API allowlist.
 - [x] No API-key restriction changes were made during submission preparation.
 
 ## Devpost entry
@@ -39,3 +39,5 @@
 - [x] Historical successful Hybrid evidence is dated November 27, 2026 and identified as development evidence.
 - [x] Benchmark disclosure preserves historical Pure Hybrid 4/8 and reports the Gemma 4-enabled repeat at 5/8, Cloud-only 8/8, deterministic approaches 8/8, and separately labeled fallback 8/8.
 - [x] No Devpost entry was submitted automatically.
+- [x] Phase 7.2 captured a new genuine Delimiter Consistency workflow: `on_device` 29,597 ms, `in_cloud` 1,469 ms, FAIL/FAIL/PASS/PASS, `HYBRID-VERIFIED`.
+- [x] The preserved Capsule was independently installed and executed from a clean extraction; `npm test` exited 0.

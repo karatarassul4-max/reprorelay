@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:16,000
+Regression reports can contain customer rows, internal identifiers, filenames, and stack traces. Ordinary redaction can remove the structure that triggers the bug. ReproRelay creates a synthetic, executable reproduction while keeping source input inside the browser.
+
+2
+00:00:16,000 --> 00:00:31,000
+This is a real PapaParse delimiter-consistency regression: version 5.5.4 is buggy and 5.5.5 is patched. ReproRelay first confirms the original trigger locally.
+
+3
+00:00:31,000 --> 00:00:57,000
+Firebase AI Logic now runs structured analysis in ONLY_ON_DEVICE mode. Raw CSV stays in Chrome. The response must report on_device, match a strict schema, and pass a deterministic consistency gate.
+
+4
+00:00:57,000 --> 00:01:20,000
+The exact outbound payload contains only public categories: adapter, format, encoding, row-count bucket, structural flags, normalized failure, and a preservation constraint. It contains no raw rows or unrestricted model text. I explicitly approve this immutable snapshot.
+
+5
+00:01:20,000 --> 00:01:39,000
+Firebase AI Logic runs the planner in ONLY_IN_CLOUD mode and reports in_cloud. It can propose only bounded mutation operations; candidate synthesis remains local.
+
+6
+00:01:39,000 --> 00:02:06,000
+AI never decides correctness. The oracle tests original and synthetic fixtures on buggy and patched packages. This run is FAIL, FAIL, PASS, PASS, with fingerprint match and patch resolution true. Only then is it HYBRID-VERIFIED.
+
+7
+00:02:06,000 --> 00:02:25,000
+The Reproduction Capsule contains the synthetic fixture, exact dependencies, verification metadata, and an executable test. In a clean directory, npm test reproduced the behavior on 5.5.4 and confirmed resolution on 5.5.5.
+
+8
+00:02:25,000 --> 00:02:43,000
+Historical pure Hybrid verified four of eight positives. A Gemma 4-enabled Chrome repeat verified five of eight, without proving Gemma 4 execution or statistical significance. Cloud-only and separately labeled fallback reached eight of eight, with zero false positives.
+
+9
+00:02:43,000 --> 00:02:50,000
+ReproRelay's contribution is a transparent privacy boundary: local analysis, explicit cloud consent, deterministic proof, and portable evidence.

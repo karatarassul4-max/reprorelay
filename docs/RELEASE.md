@@ -63,3 +63,11 @@ Devpost submission is outside this release workflow.
 No application code or Firebase configuration changed and no redeployment was performed. Production diagnostics returned `on_device` (15,163 / 3,529 / 3,517 ms) and `in_cloud` (1,158 ms). A genuine delimiter-consistency workflow completed as `HYBRID-VERIFIED` with local 7,313 ms, cloud 1,247 ms, FAIL/FAIL/PASS/PASS, and an exported capsule. Formula attempts failed closed three times; custom quote failed closed once.
 
 The repeated frozen benchmark measured pure Hybrid 5/8 and separately labelled fallback 8/8, with Cloud-only 8/8 and zero false positives. Chrome exposed Gemma 4 configuration and availability but not an attested Firebase model generation. Eligibility remains pending official clarification.
+
+## Phase 7.2 demonstration addendum — 2026-11-29
+
+No application code, Firebase configuration, or Hosting deployment changed. A new genuine production delimiter-consistency run completed as `HYBRID-VERIFIED`: local `on_device` 29,597 ms, cloud `in_cloud` 1,469 ms, FAIL/FAIL/PASS/PASS, fingerprint match `true`, and patch resolution `true`. Sanitized content-only captures are under `submission/media/`.
+
+The preserved production Capsule was extracted into a clean directory, exact aliased PapaParse 5.5.4 and 5.5.5 dependencies were installed, and `npm test` exited 0 with `Behavior reproduced and resolved by patched version.`
+
+Read-only Google Cloud inspection found the Firebase browser key restricted to 25 selected Firebase APIs, including Firebase AI Logic and Firebase App Check, with no Generative Language API. Application restriction was `None`; no persistent setting was changed. HTTP-referrer restriction remains a manual security action requiring separate approval.

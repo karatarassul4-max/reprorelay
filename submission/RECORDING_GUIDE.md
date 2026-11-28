@@ -3,33 +3,41 @@
 ## Capture policy
 
 - Record genuine Chrome footage of the public site at 1920×1080 or 1440×900.
-- Hide bookmarks, personal tabs, notifications, account avatars, and any console containing credentials.
-- Record in English or add accurate English captions.
-- Keep the final upload at or below 3:00; target 2:50.
-- Do not splice a deterministic fallback so that it appears to be pure Hybrid.
-- Do not label historical November 27 evidence as a live production run.
+- Use the clean `ReproRelay Demo` browser window; hide bookmarks, personal tabs, notifications, account avatars, and local paths.
+- Keep the final upload below 3:00; target 2:50.
+- Do not splice deterministic fallback so that it appears to be pure Hybrid.
+- Label historical and live measurements separately.
 
-## Shot list
+## Primary workflow
+
+Use **PapaParse delimiter consistency regression**, buggy **5.5.4** → patched **5.5.5**, with the exact 141-byte fixture recorded in `DEMO_SCRIPT.md`.
 
 | Time | Screen | Action | Caption |
 |---|---|---|---|
-| 0:00–0:18 | Title card then Workspace | Show tagline and synthetic input | “Share the failure. Not the data.” |
-| 0:18–0:38 | Workspace Stage 1 | Select the formula adapter and confirm trigger | “Real buggy and patched npm packages” |
-| 0:38–1:04 | Hybrid workflow | Select Hybrid AI; run Analyze on device | “Firebase AI Logic · ONLY_ON_DEVICE” |
-| 1:04–1:28 | Privacy Gate | Expand payload; pause long enough to read; approve only if valid | “Exact categorical payload · explicit consent” |
-| 1:28–1:48 | Provenance | Run cloud planner and show source/latency | “Firebase AI Logic · ONLY_IN_CLOUD” |
-| 1:48–2:18 | Differential verification | Show A/B/C/D and execution path | “AI proposes · deterministic oracle proves” |
-| 2:18–2:35 | Reproduction Capsule | Export ZIP; show listed files | “Portable, independently runnable evidence” |
-| 2:35–2:50 | Evaluation | Show the configuration comparison and limitations | “Gemma 4-enabled: Pure Hybrid 5/8 · no inflated claims” |
+| 0:00–0:16 | Workspace | Show title and select Delimiter Consistency | “Share the failure. Not the data.” |
+| 0:16–0:31 | Stage 1 | Confirm original trigger on 5.5.4 | “Real PapaParse 5.5.4 → 5.5.5 regression” |
+| 0:31–0:57 | Hybrid workflow | Run on-device structured analysis | “Firebase AI Logic · ONLY_ON_DEVICE” |
+| 0:57–1:20 | Privacy Gate | Expand exact payload and approve it | “Categorical payload · explicit approval” |
+| 1:20–1:39 | Cloud planner | Run planner and show provenance | “Firebase AI Logic · ONLY_IN_CLOUD” |
+| 1:39–2:06 | Differential verification | Show A/B/C/D and `HYBRID-VERIFIED` | “AI proposes · deterministic oracle proves” |
+| 2:06–2:25 | Capsule + terminal | Export, then show clean-room `npm test` result | “Independently runnable evidence” |
+| 2:25–2:43 | Evaluation + comparison | Show historical dashboard, then separate 5/8 report | “Measured limitations, not marketing” |
+| 2:43–2:50 | Architecture / closing | Show privacy pipeline and URLs | “Behavior, not private data” |
 
-## Offline insert, if available
+## Recorded evidence
 
-Before disconnecting, open Diagnostics and initialize the model. Record a successful online `ONLY_ON_DEVICE` call. Disable Wi-Fi manually, keep the page open, then run a fresh local diagnostic and show `source=on_device`. Also show deterministic verification still working. Re-enable connectivity before any cloud step. Do not claim offline reload; it is not implemented.
+Historical November 28 production evidence: local `on_device` **7,313 ms**, cloud `in_cloud` **1,247 ms**, A/B/C/D `FAIL/FAIL/PASS/PASS`, fingerprint match `true`, patch resolution `true`, `HYBRID-VERIFIED`, Capsule exported.
 
-## Current production contingency
+New November 29 genuine capture: local `on_device` **29,597 ms**, cloud `in_cloud` **1,469 ms**, the same A/B/C/D and verification outcome. Use the new metrics only when showing the new capture; do not replace them with the faster historical values.
 
-Three controlled formula attempts on November 28, 2026 were rejected by the consistency gate (`unicode`, `tab`, `unicode`). A delimiter-consistency attempt then completed live with `on_device` 7,313 ms, `in_cloud` 1,247 ms, FAIL/FAIL/PASS/PASS, and an exported capsule. Prefer recording the delimiter scenario; never edit a formula failure into that success. Capture Chrome model pages only after cropping personal tabs and local paths.
+## Evaluation labeling
 
-## Recording tools
+The online dashboard is the preserved historical Phase 3.4 result: Pure Hybrid 4/8. The Gemma 4-enabled Chrome comparison is a separate artifact under `docs/results/gemma4-enabled-2026-11-28/` and reports 5/8. The browser configuration proves availability and enablement, not that Firebase selected Gemma 4 for a particular request.
 
-Use a preinstalled recorder such as Windows Snipping Tool screen recording, Xbox Game Bar, OBS, or Clipchamp. Perform a 10-second test first, verify microphone level and 1080p output, then record one continuous take. No recording application was launched or installed during submission preparation.
+## Offline insert
+
+Use only the dated offline diagnostic already documented unless a fresh genuine offline run is recorded. Do not claim offline reload; it is not implemented.
+
+## Capture limitations
+
+Browser automation cannot safely capture `chrome://` pages through the sanitized content-only surface. Do not record a personal tab strip. Capture Gemma 4 configuration manually in a clean Chrome window, or use the written evidence and label Nano 4 eligibility unresolved.
