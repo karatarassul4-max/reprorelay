@@ -1,14 +1,16 @@
 # ReproRelay release
 
-Release state: **pre-release checks passed; publication approvals pending**.
+Release state: **Firebase Hosting released and production acceptance completed; GitHub publication is the final step**.
 
 ## Destinations
 
 - Firebase project: `reprorelay-buildhybridai-2026`
 - Firebase Hosting site: `reprorelay-buildhybridai-2026`
-- Intended Hosting URL: <https://reprorelay-buildhybridai-2026.web.app> (not yet deployed in this release)
-- Intended GitHub repository: `https://github.com/karatarassul4-max/reprorelay` (not yet created)
-- Release commit: pending final publication changes
+- Hosting URL: <https://reprorelay-buildhybridai-2026.web.app>
+- GitHub repository: <https://github.com/karatarassul4-max/reprorelay>
+- Deployed application commit: `02ce186`
+- Publication commit: recorded by the final GitHub branch head
+- License: Apache-2.0
 
 ## Verified locally
 
@@ -23,7 +25,16 @@ Release state: **pre-release checks passed; publication approvals pending**.
 
 ## Production acceptance
 
-Not run yet. Hosting deployment, production App Check acceptance, live inference, capsule download, and screenshots remain pending explicit publication/browser permission. Historical local and cloud inference evidence remains documented in `docs/FEASIBILITY.md`; it is not relabeled as production acceptance.
+Production Hosting returned HTTP 200 for `/`, `/evaluation.html`, `/diagnostics.html`, and `/how.html`; navigation and responsive layouts were exercised. App Check initialized with the production Enterprise provider after the disclosed debug token had been revoked.
+
+Real diagnostics on the hosted site:
+
+- `ONLY_ON_DEVICE`: `source=on_device`, 19,729 ms, response `diagnostic ok`.
+- `ONLY_IN_CLOUD`: `source=in_cloud`, 1,303 ms, response `diagnostic ok`.
+
+The full Hybrid product workflow did not pass this acceptance run. Two bounded local structured attempts returned the unsupported category `embedded-plus` and were rejected by the deterministic consistency gate. No cloud payload was approved and the cloud planner was not invoked. The separately identified deterministic fallback passed A/B/C/D as FAIL/FAIL/PASS/PASS and unlocked capsule export; it is not reported as pure Hybrid success.
+
+Genuine screenshots are stored in `docs/screenshots/production-*.png` and `docs/screenshots/production-deterministic-fallback.jpg`.
 
 ## Known limitations
 
@@ -38,11 +49,11 @@ Not run yet. Hosting deployment, production App Check acceptance, live inference
 - [x] Reproducible clean install, tests, and production build.
 - [x] Firebase Hosting configuration restricted to `dist`.
 - [x] App Check enforcement preserved in application configuration.
-- [ ] Project license approved and added.
-- [ ] Previously registered App Check debug token independently confirmed revoked.
-- [ ] Visual QA and genuine screenshots completed.
-- [ ] Firebase Hosting deployed and production acceptance executed.
+- [x] Project license approved and added.
+- [x] Previously registered App Check debug token independently confirmed revoked.
+- [x] Visual QA and genuine screenshots completed.
+- [x] Firebase Hosting deployed and production acceptance executed.
 - [ ] Public GitHub repository created, configured, and verified.
-- [ ] Final URLs and release commit recorded.
+- [x] Final Hosting URL and deployed application commit recorded.
 
 Devpost submission is outside this release workflow.

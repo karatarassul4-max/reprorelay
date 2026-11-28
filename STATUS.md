@@ -1,6 +1,18 @@
 # ReproRelay status
 
-Обновлено: 2026-11-27.
+Обновлено: 2026-11-28.
+
+## Phase 6 — Final Production Release
+
+Состояние: **Firebase Hosting опубликован; production acceptance выполнен; GitHub publication подготовлена**.
+
+- Live site: <https://reprorelay-buildhybridai-2026.web.app>; все четыре entry point возвращают HTTP 200, навигация и mobile layout проверены.
+- Production App Check инициализирован с Enterprise provider; ранее раскрытый debug token удалён и повторный список debug tokens пуст. Enforcement не отключался.
+- Реальные production diagnostics: `ONLY_ON_DEVICE` → `source=on_device`, 19 729 ms, `diagnostic ok`; `ONLY_IN_CLOUD` → `source=in_cloud`, 1 303 ms, `diagnostic ok`.
+- Полный production Hybrid workflow не прошёл: две ограниченные local structured attempts отклонены consistency gate из-за неподдерживаемой категории `embedded-plus`; cloud payload не был одобрен и cloud planner не запускался.
+- Отдельный deterministic fallback прошёл: A/B/C/D = FAIL/FAIL/PASS/PASS, `DETERMINISTIC-FALLBACK-VERIFIED`; Capsule export проверен в production UI. Этот результат не считается pure Hybrid success.
+- Чистый `npm ci`, 21/21 тестов и production build прошли; credential scan дерева, истории, artifacts, screenshots и bundle не выявил приватных секретов.
+- Добавлена лицензия Apache-2.0; `THIRD_PARTY_NOTICES.md` сохранён. Genuine production screenshots находятся в `docs/screenshots/`.
 
 ## Phase 4.1 — Frontend Redesign and Visual QA
 
@@ -14,7 +26,7 @@
 - Visual QA выполнен в Chrome через Playwright при 1440×900, 1920×1080 и mobile 390×844. После первого прохода исправлены architecture whitespace, compact metric wrapping и production App Check rendering.
 - Скриншоты сохранены в `docs/screenshots/`. Deterministic demo честно помечен как `deterministic-fallback-verified`; AI activity не фабриковалась.
 
-## Phase 6 — Production Release
+## Phase 6 — Pre-release audit (historical)
 
 Состояние: **локальный pre-release аудит пройден; публичные действия и production acceptance ожидают явных разрешений**.
 
