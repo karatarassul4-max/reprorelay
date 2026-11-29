@@ -3,14 +3,14 @@ import './style.css';
 
 const links=[['/','Workspace'],['/evaluation.html','Evaluation'],['/diagnostics.html','Diagnostics'],['/how.html','How it works']] as const;
 
-export function Shell({page,children,compact=false}:Readonly<{page:string;children:ReactNode;compact?:boolean}>){
+export function Shell({page,children,compact=false,actions}:Readonly<{page:string;children:ReactNode;compact?:boolean;actions?:ReactNode}>){
  const online=typeof navigator==='undefined'||navigator.onLine;
  return <div className="app">
   <a className="skip-link" href="#content">Skip to content</a>
   <header className="topbar">
    <a className="brand" href="/" aria-label="ReproRelay workspace"><img src="/reprorelay-mark.svg" alt=""/><span><b>ReproRelay</b><small>Privacy-first regression testing</small></span></a>
    {!compact&&<nav className="nav" aria-label="Primary navigation">{links.map(([href,label])=><a key={href} className={page===label?'active':''} href={href}>{label}</a>)}</nav>}
-   <div className="system-status" aria-label={online?'Online':'Offline'}><i className={online?'online':'offline'}/><span>{online?'Online':'Offline'}</span></div>
+   <div className="topbar-actions"><div className="system-status" aria-label={online?'Online':'Offline'}><i className={online?'online':'offline'}/><span>{online?'Online':'Offline'}</span></div>{actions}</div>
   </header>
   <main className="page" id="content">{children}</main>
  </div>;

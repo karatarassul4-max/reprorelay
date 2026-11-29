@@ -10,14 +10,14 @@ ReproRelay turns a sensitive CSV regression into a small, verified synthetic rep
 
 ## Judge quick start
 
-The fastest path is the hosted application: <https://reprorelay-buildhybridai-2026.web.app>. No account is required. Use **Run deterministic demo** for the reliable 60-second path, then inspect **Differential verification** and export the **Reproduction Capsule**.
+The fastest path is the hosted application: <https://reprorelay-buildhybridai-2026.web.app>. No account is required. Keep the guided Delimiter Consistency example, open the header settings button, select **Deterministic**, and choose **Generate safe reproduction**. Expand **Full A/B/C/D verification matrix**, then choose **Download reproduction**.
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`, choose a guided PapaParse example, confirm the original regression, then run deterministic reproduction. Hybrid mode adds real Firebase AI Logic provenance and explicit cloud approval when Gemini Nano and connectivity are available.
+Open `http://localhost:5173`, choose a guided PapaParse example, and select **Generate safe reproduction**. Hybrid mode confirms the original regression automatically, runs real Firebase AI Logic on-device analysis, displays the exact categorical payload for **Approve & continue**, and accepts a candidate only after deterministic verification. The header settings button exposes Hybrid, Deterministic, and fallback controls.
 
 Local Hybrid development requires a registered App Check debug token. The release debug token was revoked; contributors must create and register their own token, keep it outside source control, and follow the official Firebase App Check debug-provider documentation. The production site uses reCAPTCHA Enterprise and does not use a debug token.
 
