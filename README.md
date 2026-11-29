@@ -6,7 +6,7 @@ ReproRelay turns a sensitive CSV regression into a small, verified synthetic rep
 
 **Live demo:** <https://reprorelay-buildhybridai-2026.web.app>
 
-![ReproRelay production workspace](docs/screenshots/production-workspace.png)
+![ReproRelay simplified production workspace](docs/screenshots/production-simplified-desktop.jpg)
 
 ## Judge quick start
 
@@ -47,7 +47,7 @@ The four production entry points are `/`, `/evaluation.html`, `/diagnostics.html
 
 See [architecture](docs/ARCHITECTURE.md), [evaluation methodology](docs/EVALUATION.md), [judge quick start](docs/JUDGE_QUICKSTART.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [release readiness](docs/RELEASE.md).
 
-Additional production evidence: [evaluation dashboard](docs/screenshots/production-evaluation.png), [diagnostics](docs/screenshots/production-diagnostics.png), [verified deterministic fallback](docs/screenshots/production-deterministic-fallback.jpg), and [mobile layout](docs/screenshots/production-mobile.png).
+Additional production evidence: [explicit cloud consent](docs/screenshots/production-simplified-consent.jpg), [verified Hybrid result](docs/screenshots/production-simplified-verified.jpg), [A/B/C/D and inference provenance](docs/screenshots/production-simplified-details.jpg), [evaluation dashboard](docs/screenshots/production-evaluation.png), [diagnostics](docs/screenshots/production-diagnostics.png), and [mobile layout](docs/screenshots/production-simplified-mobile-390x844.png).
 
 ## License
 
