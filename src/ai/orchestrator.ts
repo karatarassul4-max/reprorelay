@@ -6,7 +6,7 @@ import {planInCloud} from './cloudPlanner';
 import type {ApprovedCloudRequest} from './schemas';
 
 export type PipelineState='idle'|'waiting-for-cloud-approval'|'cloud-planning'|'candidate-search'|'deterministic-fallback'|'verified'|'fallback-verified'|'inconclusive'|'failed'|'cancelled';
-export async function runApprovedHybrid(args:{adapter:BugAdapter;privateInput:string;payload:CloudAbstraction;approval:ApprovedCloudRequest;signal:AbortSignal;onState:(s:PipelineState)=>void}){
+export async function runApprovedHybrid(args:{adapter:BugAdapter;privateInput:string;payload:CloudAbstraction;approval:ApprovedCloudRequest;signal:AbortSignal;allowDeterministicFallback?:boolean;onState:(s:PipelineState)=>void}){
   args.onState('cloud-planning');
   try{
     const cloud=await planInCloud(args.payload,args.approval);
@@ -17,6 +17,7 @@ export async function runApprovedHybrid(args:{adapter:BugAdapter;privateInput:st
     return{...search,provenance:[cloud.provenance],executionPath:search.successful?'hybrid-verified' as const:'inconclusive' as const,cloudAttempts:cloud.attempts};
   }catch(error){
     if(args.signal.aborted){args.onState('cancelled');return null}
+    if(!args.allowDeterministicFallback){args.onState('failed');throw error}
     args.onState('deterministic-fallback');
     const search=genericSearch(args.adapter,args.privateInput,defaultGenericPlan(),12,args.signal);
     args.onState(search.successful?'fallback-verified':'failed');
