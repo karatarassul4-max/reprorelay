@@ -15,12 +15,12 @@ Use **PapaParse delimiter consistency regression**, buggy **5.5.4** → patched 
 | Time | Screen | Action | Caption |
 |---|---|---|---|
 | 0:00–0:16 | Workspace | Show title and select Delimiter Consistency | “Share the failure. Not the data.” |
-| 0:16–0:31 | Stage 1 | Confirm original trigger on 5.5.4 | “Real PapaParse 5.5.4 → 5.5.5 regression” |
-| 0:31–0:57 | Hybrid workflow | Run on-device structured analysis | “Firebase AI Logic · ONLY_ON_DEVICE” |
-| 0:57–1:20 | Privacy Gate | Expand exact payload and approve it | “Categorical payload · explicit approval” |
-| 1:20–1:39 | Cloud planner | Run planner and show provenance | “Firebase AI Logic · ONLY_IN_CLOUD” |
-| 1:39–2:06 | Differential verification | Show A/B/C/D and `HYBRID-VERIFIED` | “AI proposes · deterministic oracle proves” |
-| 2:06–2:25 | Capsule + terminal | Export, then show clean-room `npm test` result | “Independently runnable evidence” |
+| 0:16–0:31 | Workspace | Select **Generate safe reproduction**; trigger confirmation runs automatically | “Real PapaParse 5.5.4 → 5.5.5 regression” |
+| 0:31–0:57 | Hybrid workflow | Show automatic on-device structured analysis | “Firebase AI Logic · ONLY_ON_DEVICE” |
+| 0:57–1:20 | Explicit cloud consent | Inspect the complete payload and select **Approve & continue** | “Categorical payload · explicit approval” |
+| 1:20–1:39 | Automatic cloud planning | Show `in_cloud` provenance after completion | “Firebase AI Logic · ONLY_IN_CLOUD” |
+| 1:39–2:06 | Verified result | Expand **Full A/B/C/D verification matrix** and provenance | “AI proposes · deterministic oracle proves” |
+| 2:06–2:25 | Capsule + terminal | Select **Download reproduction**, then show clean-room `npm test` result | “Independently runnable evidence” |
 | 2:25–2:43 | Evaluation + comparison | Show historical dashboard, then separate 5/8 report | “Measured limitations, not marketing” |
 | 2:43–2:50 | Architecture / closing | Show privacy pipeline and URLs | “Behavior, not private data” |
 

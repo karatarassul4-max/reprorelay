@@ -1,0 +1,113 @@
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3b5a51 #09100e;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #09100e;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #3b5a51;
+  border: 2px solid #09100e;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #52766b;
+}
+
+.topbar-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-settings {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-color: var(--line);
+  background: #111a18;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.header-settings:hover {
+  color: var(--mint);
+  border-color: #356051;
+}
+
+.focus-target:focus {
+  outline: none;
+}
+
+.simple-hero {
+  padding: 8px 10px 10px;
+}
+
+.simple-hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-block: 6px;
+}
+
+.simple-hero > p:last-child {
+  font-size: 14px;
+}
+
+.composer {
+  padding: 18px 22px;
+}
+
+.composer-heading {
+  margin-bottom: 12px;
+}
+
+.input-block {
+  margin-top: 10px;
+}
+
+.input-block .editor {
+  min-height: 100px;
+  height: 100px;
+}
+
+.primary-row {
+  margin-top: 10px;
+}
+
+.privacy-note {
+  margin-top: 12px;
+  padding-block: 10px;
+}
+
+.focus-target {
+  scroll-margin-top: 78px;
+}
+
+@media (max-width: 760px) {
+  .simple-hero {
+    padding: 14px 6px 16px;
+  }
+
+  .composer {
+    padding: 20px;
+  }
+
+  .input-block .editor {
+    height: 220px;
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-target {
+    scroll-margin-top: 70px;
+  }
+}

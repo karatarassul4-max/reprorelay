@@ -3,14 +3,14 @@
 ## 60-second path
 
 1. Open the hosted app: <https://reprorelay-buildhybridai-2026.web.app>.
-2. Keep the default **PapaParse escapeFormulae false regression**.
-3. Select **Run deterministic demo**.
+2. Keep the default **PapaParse delimiter consistency regression** and guided synthetic CSV.
+3. Open the settings icon in the top-right header, select **Deterministic**, then choose **Generate safe reproduction**.
 4. Inspect A/B/C/D: original/buggy and synthetic/buggy fail; synthetic/patched and original/patched pass.
-5. Confirm **Behavior reproduced and resolved** and `DETERMINISTIC-FALLBACK-VERIFIED`.
-6. Select **Export verified ZIP** under **Reproduction Capsule**.
+5. Confirm **Reproduction verified** and `DETERMINISTIC-VERIFIED`.
+6. Select **Download reproduction**.
 7. Open **Evaluation** to inspect measured five-approach evidence.
 
-For the real Hybrid path, select **Hybrid AI**, then **Confirm trigger**, **Analyze on device**, inspect the exact categorical payload, select **Approve exact payload**, and finally **Run cloud planner**. Cloud steps require connectivity; deterministic verification and an already initialized on-device model do not. If the local consistency gate rejects the model output, do not approve or reinterpret it; use the separately labeled deterministic fallback.
+For the real Hybrid path, select **Hybrid AI** in settings and choose **Generate safe reproduction**. Trigger confirmation and on-device analysis run automatically. Inspect the complete categorical payload and select **Approve & continue**; **Continue locally** explicitly rejects cloud transmission. Cloud planning and A/B/C/D verification then run automatically. Cloud steps require connectivity; deterministic verification and an already initialized on-device model do not. If AI fails, use the separately labeled deterministic fallback.
 
 ## Local development
 
