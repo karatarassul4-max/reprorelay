@@ -2,6 +2,8 @@
 
 ## Recommended first visit
 
+Public V3 demonstration video: https://youtu.be/Ad7XetDc9pg
+
 1. Open https://reprorelay-buildhybridai-2026.web.app.
 2. Keep the guided **PapaParse delimiter consistency regression** selected.
 3. Open the compact settings icon in the top-right header, choose **Deterministic**, then select **Generate safe reproduction**.

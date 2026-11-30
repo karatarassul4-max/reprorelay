@@ -33,4 +33,5 @@
 - [x] Final V3 duration is 2:52 and never exceeds 3:00.
 - [x] English Andrew Neural narration is clear; the 31 subtitle cues are exact and synchronized.
 - [x] No secret, API-key value, account detail, or private path appears in any inspected frame.
-- [ ] Upload to YouTube and submit Devpost manually only after final review.
+- [x] Upload the reviewed V3 video to YouTube: https://youtu.be/Ad7XetDc9pg.
+- [ ] Submit Devpost manually after final review.

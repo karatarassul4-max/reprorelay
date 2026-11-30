@@ -19,7 +19,9 @@
 
 ## Phase 7.2 — Final Demonstration Package
 
-Состояние: **готово к ручной записи и отправке; Devpost и YouTube не отправлялись**.
+Состояние: **публичное V3-видео опубликовано; Devpost не отправлялся**.
+
+- Public V3 demonstration: <https://youtu.be/Ad7XetDc9pg>.
 
 - Новый production capture для PapaParse delimiter consistency (5.5.4 → 5.5.5) завершился настоящим `HYBRID-VERIFIED`: local `on_device` 29,597 ms, cloud `in_cloud` 1,469 ms, A/B/C/D = FAIL/FAIL/PASS/PASS, fingerprint match и patch resolution = true.
 - Историческое acceptance 2026-11-28 сохранено отдельно: 7,313 ms / 1,247 ms. Метрики двух запусков не смешиваются.

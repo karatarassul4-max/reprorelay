@@ -25,7 +25,7 @@
 - [ ] Paste and proofread `DEVPOST.md`.
 - [ ] Select Web/Chrome platform.
 - [ ] Add live URL and GitHub URL.
-- [ ] Upload a public YouTube video no longer than 3:00.
+- [x] Public V3 YouTube demonstration uploaded: https://youtu.be/Ad7XetDc9pg.
 - [ ] Confirm the video is in English or has English subtitles.
 - [ ] Add all eligible team members.
 - [ ] Submit before November 30, 2026 at 2:00 PM PST.

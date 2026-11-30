@@ -6,6 +6,8 @@ ReproRelay turns a sensitive CSV regression into a small, verified synthetic rep
 
 **Live demo:** <https://reprorelay-buildhybridai-2026.web.app>
 
+**V3 demonstration video:** <https://youtu.be/Ad7XetDc9pg>
+
 ![ReproRelay simplified production workspace](docs/screenshots/production-simplified-desktop.jpg)
 
 ## Judge quick start
