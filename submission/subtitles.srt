@@ -1,35 +1,123 @@
 1
-00:00:00,000 --> 00:00:16,000
-Regression reports can contain customer rows, internal identifiers, filenames, and stack traces. Ordinary redaction can remove the structure that triggers the bug. ReproRelay creates a synthetic, executable reproduction while keeping source input inside the browser.
+00:00:00,100 --> 00:00:04,488
+Regression reports often contain data developers cannot share.
 
 2
-00:00:16,000 --> 00:00:31,000
-This is a real PapaParse delimiter-consistency regression: version 5.5.4 is buggy and 5.5.5 is patched. ReproRelay first confirms the original trigger locally.
+00:00:04,438 --> 00:00:10,294
+But ordinary redaction can erase the exact delimiter or quote boundary that caused the bug.
 
 3
-00:00:31,000 --> 00:00:57,000
-Firebase AI Logic now runs structured analysis in ONLY_ON_DEVICE mode. Raw CSV stays in Chrome. The response must report on_device, match a strict schema, and pass a deterministic consistency gate.
+00:00:10,294 --> 00:00:13,691
+ReproRelay preserves the failure, not the data.
 
 4
-00:00:57,000 --> 00:01:20,000
-The exact outbound payload contains only public categories: adapter, format, encoding, row-count bucket, structural flags, normalized failure, and a preservation constraint. It contains no raw rows or unrestricted model text. I explicitly approve this immutable snapshot.
+00:00:15,100 --> 00:00:17,980
+Let's start with a real PapaParse regression.
 
 5
-00:01:20,000 --> 00:01:39,000
-Firebase AI Logic runs the planner in ONLY_IN_CLOUD mode and reports in_cloud. It can propose only bounded mutation operations; candidate synthesis remains local.
+00:00:17,930 --> 00:00:24,343
+Version 5.5.4 is buggy; 5.5.5 is patched.
 
 6
-00:01:39,000 --> 00:02:06,000
-AI never decides correctness. The oracle tests original and synthetic fixtures on buggy and patched packages. This run is FAIL, FAIL, PASS, PASS, with fingerprint match and patch resolution true. Only then is it HYBRID-VERIFIED.
+00:00:24,343 --> 00:00:30,090
+This synthetic example combines semicolon-delimited rows with multiline quoted JSON.
 
 7
-00:02:06,000 --> 00:02:25,000
-The Reproduction Capsule contains the synthetic fixture, exact dependencies, verification metadata, and an executable test. In a clean directory, npm test reproduced the behavior on 5.5.4 and confirmed resolution on 5.5.5.
+00:00:31,100 --> 00:00:33,396
+I'll generate a safe reproduction.
 
 8
-00:02:25,000 --> 00:02:43,000
-Historical pure Hybrid verified four of eight positives. A Gemma 4-enabled Chrome repeat verified five of eight, without proving Gemma 4 execution or statistical significance. Cloud-only and separately labeled fallback reached eight of eight, with zero false positives.
+00:00:33,346 --> 00:00:37,571
+First, ReproRelay confirms the original failure locally.
 
 9
-00:02:43,000 --> 00:02:50,000
-ReproRelay's contribution is a transparent privacy boundary: local analysis, explicit cloud consent, deterministic proof, and portable evidence.
+00:00:37,571 --> 00:00:43,536
+Then Firebase AI Logic analyzes structure in ONLY_ON_DEVICE mode.
+
+10
+00:00:43,536 --> 00:00:46,131
+The raw CSV stays inside Chrome.
+
+11
+00:00:46,131 --> 00:00:50,914
+This local run took about twenty-six seconds, so the waiting footage is shortened.
+
+12
+00:00:50,914 --> 00:00:58,060
+Firebase reported on_device, and a deterministic consistency gate accepted the structured categories.
+
+13
+00:00:59,100 --> 00:01:12,646
+Before anything reaches the cloud, I can inspect exactly what will be shared: categorical format, encoding, row-count range, structural flags, failure type, and one preservation constraint.
+
+14
+00:01:12,596 --> 00:01:14,498
+No raw rows are included.
+
+15
+00:01:14,498 --> 00:01:16,767
+I'll approve this immutable payload.
+
+16
+00:01:16,767 --> 00:01:24,457
+Firebase now runs bounded planning in ONLY_IN_CLOUD mode, while candidate synthesis remains local.
+
+17
+00:01:27,100 --> 00:01:29,409
+AI never decides correctness.
+
+18
+00:01:29,359 --> 00:01:34,590
+The oracle runs the original and synthetic fixtures against both package versions.
+
+19
+00:01:34,590 --> 00:01:38,558
+Here the matrix is FAIL, FAIL, PASS, PASS.
+
+20
+00:01:38,558 --> 00:01:45,800
+The fingerprints match, the patch resolves the behavior, and only then does ReproRelay display HYBRID-VERIFIED.
+
+21
+00:01:49,100 --> 00:01:53,325
+The verified result unlocks a portable Reproduction Capsule.
+
+22
+00:01:53,275 --> 00:02:04,919
+In a clean directory, its executable test reproduced the behavior on 5.5.4, confirmed the fix on 5.5.5, and exited successfully.
+
+23
+00:02:07,100 --> 00:02:09,966
+The evaluation is intentionally honest.
+
+24
+00:02:09,916 --> 00:02:13,843
+Historical pure Hybrid verified four of eight cases.
+
+25
+00:02:13,843 --> 00:02:21,058
+A later Gemma-4-enabled Chrome repeat verified five of eight, without proving Gemma 4 execution.
+
+26
+00:02:21,058 --> 00:02:25,378
+Hybrid with separately labeled deterministic fallback reached eight of eight.
+
+27
+00:02:25,378 --> 00:02:27,389
+False positives were zero.
+
+28
+00:02:30,100 --> 00:02:40,222
+ReproRelay's contribution is a visible privacy boundary: local analysis, exact cloud consent, deterministic proof, and portable evidence.
+
+29
+00:02:43,100 --> 00:02:44,404
+ReproRelay.
+
+30
+00:02:44,354 --> 00:02:45,740
+Share the failure.
+
+31
+00:02:45,740 --> 00:02:46,949
+Not the data.

@@ -15,10 +15,10 @@
 - [x] Previously disclosed App Check debug token was revoked.
 - [x] Production uses reCAPTCHA Enterprise, not a debug token.
 - [x] Repository and production bundle were scanned for private credentials.
-- [ ] Add HTTP-referrer restrictions for the Hosting domains only after separate approval. Read-only inspection on November 29 found application restriction `None`; no setting was changed.
+- [x] Firebase browser key restricted to the two production Hosting HTTP-referrer patterns on December 1; the 25-API allowlist was preserved.
 - [x] Read-only inspection found an API allowlist of 25 Firebase-related APIs including Firebase AI Logic API and Firebase App Check API.
 - [x] Read-only inspection found no Generative Language API in the selected API allowlist.
-- [x] No API-key restriction changes were made during submission preparation.
+- [x] Post-restriction production cloud diagnostic succeeded with `in_cloud`, `diagnostic ok`, and 945 ms latency.
 
 ## Devpost entry
 
@@ -41,3 +41,5 @@
 - [x] No Devpost entry was submitted automatically.
 - [x] Phase 7.2 captured a new genuine Delimiter Consistency workflow: `on_device` 29,597 ms, `in_cloud` 1,469 ms, FAIL/FAIL/PASS/PASS, `HYBRID-VERIFIED`.
 - [x] The preserved Capsule was independently installed and executed from a clean extraction; `npm test` exited 0.
+- [x] Final automated verification passed 23/23 tests across five test files.
+- [x] V3 genuine production evidence is labeled separately: `on_device` 25,966 ms, `in_cloud` 1,560 ms, FAIL/FAIL/PASS/PASS, `HYBRID-VERIFIED`, and genuine Capsule download.

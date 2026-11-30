@@ -1,6 +1,21 @@
 # ReproRelay status
 
-Обновлено: 2026-11-29.
+Обновлено: 2026-12-01.
+
+## Final compliance verification
+
+- Chrome 158.0.8127.37 effective configuration includes `AIApiFoundationalModel:model_version/v4`; Chromium source maps v4 Prompt API configuration to `prompt_api_gemma4`.
+- `gemma4_component` 2026.11.3.1140 is Ready, `prompt_api_gemma4` is Available, and `gemma4_gpu_low_tier_model` is installed. No per-request model-generation attestation was exposed, so Nano 4 eligibility remains unresolved.
+- The Firebase browser key now accepts only the two production Hosting referrer patterns. The existing 25-API allowlist was preserved; Firebase AI Logic and App Check remain selected, while Generative Language API remains excluded.
+- Immediate production cloud verification passed: `source=in_cloud`, 945 ms, response `diagnostic ok`.
+- Full evidence and limitations are recorded in `docs/MODEL_VERIFICATION.md`.
+
+## Final V3 demonstration documentation
+
+- Текущий simplified production UI записан в V3 с настоящим Hybrid workflow: `on_device` 25 966 ms, `in_cloud` 1 560 ms, A/B/C/D = FAIL/FAIL/PASS/PASS, `HYBRID-VERIFIED`, затем выполнена настоящая загрузка Capsule ZIP.
+- Эти значения обозначены только как **V3 demonstration evidence** и не заменяют исторические acceptance или benchmark measurements.
+- Финальная проверка: 23/23 automated tests PASS в пяти test files.
+- Исторические 4/8 и 5/8 результаты сохранены; Gemini Nano 4 eligibility остаётся нерешённой без per-request model-generation attestation.
 
 ## Phase 7.2 — Final Demonstration Package
 
@@ -10,7 +25,7 @@
 - Историческое acceptance 2026-11-28 сохранено отдельно: 7,313 ms / 1,247 ms. Метрики двух запусков не смешиваются.
 - Подготовлены семь sanitized content-only PNG, final narration, shot list, subtitles, YouTube description и recording checklist в `submission/`.
 - Production Capsule извлечена в чистый каталог; точные PapaParse 5.5.4/5.5.5 установлены; `npm test` завершился exit 0 с `Behavior reproduced and resolved by patched version.`
-- Read-only Google Cloud inspection: API allowlist содержит 25 Firebase API, включая Firebase AI Logic и App Check; Generative Language API отсутствует. Application restriction остаётся `None`; настройка не менялась.
+- Historical November 29 inspection found the 25-API allowlist and no Generative Language API. On December 1, the separately authorized production referrer restriction was applied and verified without changing that allowlist.
 - Nano 4 eligibility остаётся нерешённой: правила требуют Gemini Nano 4, но `on_device` и наличие `gemma4_component` не являются per-request attestation.
 - Код приложения и production Hosting не изменялись; benchmark повторно не запускался.
 

@@ -10,7 +10,7 @@ ReproRelay turns a sensitive CSV regression into a small, verified synthetic rep
 
 ## Judge quick start
 
-The fastest path is the hosted application: <https://reprorelay-buildhybridai-2026.web.app>. No account is required. Keep the guided Delimiter Consistency example, open the header settings button, select **Deterministic**, and choose **Generate safe reproduction**. Expand **Full A/B/C/D verification matrix**, then choose **Download reproduction**.
+The fastest path is the hosted application: <https://reprorelay-buildhybridai-2026.web.app>. No account is required. Keep the guided Delimiter Consistency example, open the settings icon in the top-right header, select **Deterministic**, and choose **Generate safe reproduction**. A successful intentional deterministic run is labeled `DETERMINISTIC-VERIFIED`; `DETERMINISTIC-FALLBACK-VERIFIED` is reserved for fallback after a Hybrid failure. Expand **Full A/B/C/D verification matrix**, then choose **Download reproduction**.
 
 ```powershell
 npm ci
@@ -34,6 +34,8 @@ On the frozen Phase 3.4 dataset, Generic Deterministic and Cloud-only achieved 8
 
 The public demonstration is hosted on Firebase Hosting. The Firebase project remains on the free Spark plan.
 
+Final verification: **23/23 automated tests passed** across five test files, and the production build passed with all four HTML entry points.
+
 ## Build and production preview
 
 ```powershell
@@ -45,7 +47,7 @@ npm run preview
 
 The four production entry points are `/`, `/evaluation.html`, `/diagnostics.html`, and `/how.html`. Production builds require the public reCAPTCHA Enterprise site key described in `.env.example`; no private server credential belongs in this client application.
 
-See [architecture](docs/ARCHITECTURE.md), [evaluation methodology](docs/EVALUATION.md), [judge quick start](docs/JUDGE_QUICKSTART.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [release readiness](docs/RELEASE.md).
+See [architecture](docs/ARCHITECTURE.md), [model verification](docs/MODEL_VERIFICATION.md), [evaluation methodology](docs/EVALUATION.md), [judge quick start](docs/JUDGE_QUICKSTART.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [release readiness](docs/RELEASE.md).
 
 Additional production evidence: [explicit cloud consent](docs/screenshots/production-simplified-consent.jpg), [verified Hybrid result](docs/screenshots/production-simplified-verified.jpg), [A/B/C/D and inference provenance](docs/screenshots/production-simplified-details.jpg), [evaluation dashboard](docs/screenshots/production-evaluation.png), [diagnostics](docs/screenshots/production-diagnostics.png), and [mobile layout](docs/screenshots/production-simplified-mobile-390x844.png).
 

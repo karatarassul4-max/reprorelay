@@ -23,13 +23,14 @@
 ## Claims
 
 - [ ] Historical November 28 metrics are labeled historical: 7,313 ms local, 1,247 ms cloud.
-- [ ] New November 29 capture metrics are labeled live capture: 29,597 ms local, 1,469 ms cloud.
+- [ ] November 29 metrics remain labeled historical capture evidence: 29,597 ms local, 1,469 ms cloud.
+- [x] V3 metrics are labeled V3 demonstration evidence: 25,966 ms local, 1,560 ms cloud.
 - [ ] Dashboard 4/8 and separate repeat 5/8 are not conflated.
 - [ ] Do not claim confirmed Gemma 4 execution, Nano 4 eligibility, statistical significance, or Hybrid superiority.
 
 ## Delivery
 
-- [ ] Final duration is 2:45–2:55 and never exceeds 3:00.
-- [ ] English narration is clear; subtitles are synchronized and proofread.
-- [ ] No secret, API-key value, account detail, or private path appears in any frame.
+- [x] Final V3 duration is 2:52 and never exceeds 3:00.
+- [x] English Andrew Neural narration is clear; the 31 subtitle cues are exact and synchronized.
+- [x] No secret, API-key value, account detail, or private path appears in any inspected frame.
 - [ ] Upload to YouTube and submit Devpost manually only after final review.

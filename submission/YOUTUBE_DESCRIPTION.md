@@ -4,6 +4,8 @@ ReproRelay is a privacy-first regression reproduction tool built with Firebase A
 
 This demo uses the PapaParse delimiter-consistency regression from 5.5.4 to 5.5.5 and exports an independently runnable Reproduction Capsule.
 
+V3 demonstration evidence: Firebase AI Logic reported `on_device` in 25,966 ms and `in_cloud` in 1,560 ms. The deterministic oracle produced FAIL/FAIL/PASS/PASS and the workflow finished as `HYBRID-VERIFIED`. These timings are demonstration evidence, not benchmark results.
+
 Live demo: https://reprorelay-buildhybridai-2026.web.app  
 Source: https://github.com/karatarassul4-max/reprorelay
 

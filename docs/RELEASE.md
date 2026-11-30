@@ -15,7 +15,7 @@ Release state: **released publicly on Firebase Hosting and GitHub; production ac
 ## Verified locally
 
 - Clean `npm ci`: PASS in an isolated checkout.
-- Automated tests: 21/21 PASS.
+- Automated tests: 23/23 PASS across five test files.
 - Production build: PASS.
 - Entry points generated: `index.html`, `evaluation.html`, `diagnostics.html`, `how.html`.
 - Production App Check public site-key configuration: present.
@@ -71,3 +71,15 @@ No application code, Firebase configuration, or Hosting deployment changed. A ne
 The preserved production Capsule was extracted into a clean directory, exact aliased PapaParse 5.5.4 and 5.5.5 dependencies were installed, and `npm test` exited 0 with `Behavior reproduced and resolved by patched version.`
 
 Read-only Google Cloud inspection found the Firebase browser key restricted to 25 selected Firebase APIs, including Firebase AI Logic and Firebase App Check, with no Generative Language API. Application restriction was `None`; no persistent setting was changed. HTTP-referrer restriction remains a manual security action requiring separate approval.
+
+## Final V3 demonstration addendum — 2026-11-30
+
+No application code, Firebase configuration, App Check setting, billing setting, or Hosting deployment changed. The final V3 recording used the current simplified production UI and captured a genuine Delimiter Consistency workflow: local `on_device` **25,966 ms**, cloud `in_cloud` **1,560 ms**, A/B/C/D `FAIL/FAIL/PASS/PASS`, `HYBRID-VERIFIED`, and a genuine Capsule ZIP download. These metrics are V3 demonstration evidence and do not replace benchmark data.
+
+Final repository verification passed **23/23 automated tests** across five test files. Historical benchmarks and the unresolved Gemini Nano 4 model-generation attestation disclosure remain unchanged.
+
+## Final compliance addendum — 2026-12-01
+
+Chrome 158.0.8127.37 was observed with `AIApiFoundationalModel:model_version/v4` in its effective command line. `chrome://on-device-internals` reported `gemma4_component` 2026.11.3.1140 Ready, `prompt_api_gemma4` Available, and the Gemma 4 low-tier GPU model installed. Chromium source links and the precise limitations of this evidence are recorded in `MODEL_VERIFICATION.md`; no per-request model-generation attestation or official Nano 4 equivalence is claimed.
+
+The existing Firebase browser key was restricted to the two production Hosting HTTP-referrer patterns. The 25-API allowlist was preserved with Firebase AI Logic and Firebase App Check selected and Generative Language API excluded. A genuine post-change production cloud diagnostic returned `source=in_cloud`, 945 ms, and `diagnostic ok`; rollback was not required.

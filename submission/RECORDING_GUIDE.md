@@ -28,7 +28,9 @@ Use **PapaParse delimiter consistency regression**, buggy **5.5.4** → patched 
 
 Historical November 28 production evidence: local `on_device` **7,313 ms**, cloud `in_cloud` **1,247 ms**, A/B/C/D `FAIL/FAIL/PASS/PASS`, fingerprint match `true`, patch resolution `true`, `HYBRID-VERIFIED`, Capsule exported.
 
-New November 29 genuine capture: local `on_device` **29,597 ms**, cloud `in_cloud` **1,469 ms**, the same A/B/C/D and verification outcome. Use the new metrics only when showing the new capture; do not replace them with the faster historical values.
+November 29 genuine capture: local `on_device` **29,597 ms**, cloud `in_cloud` **1,469 ms**, with the same A/B/C/D and verification outcome.
+
+Final V3 genuine capture on November 30: local `on_device` **25,966 ms**, cloud `in_cloud` **1,560 ms**, A/B/C/D `FAIL/FAIL/PASS/PASS`, `HYBRID-VERIFIED`, and a genuine Capsule ZIP download. Use these values only for V3 footage. Do not replace the historical or benchmark values with them.
 
 ## Evaluation labeling
 
